@@ -7,7 +7,7 @@ default model was wrong.
 **Seri Lembayung Credit is an invented lender and all 5,181 loans are made up.** The monthly unemployment rate is real
 (Department of Statistics Malaysia, OpenDOSM, CC BY 4.0).
 
-**[Open the live report](https://app.powerbi.com/view?r=eyJrIjoiZGEwY2M4MWYtOGI4OS00Nzk4LWFhMDQtYWVhZmMyMThhZGRkIiwidCI6IjQ5MDk0YTAyLTRjNzktNGEyYy1iZDdmLThlZTBmMjgzN2Y0MSJ9)**, no sign-in needed.
+**[Open the live report](https://app.powerbi.com/view?r=eyJrIjoiNWRmYTFmMjQtNGIxYi00M2IxLWE4MWMtNDYxMWU3MjQyMjZiIiwidCI6IjQ5MDk0YTAyLTRjNzktNGEyYy1iZDdmLThlZTBmMjgzN2Y0MSJ9)**, no sign-in needed.
 
 **Rebuild guide:** https://biventure2025.github.io/credit-loss-desk/docs/guide.html
 
