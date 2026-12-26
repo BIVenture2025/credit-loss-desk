@@ -159,11 +159,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Settled Written Off"
+                  "Property": "Card Settled Written Off"
                 }
               },
-              "queryRef": "_Measures.Settled Written Off",
-              "nativeQueryRef": "Settled Written Off",
+              "queryRef": "_Measures.Card Settled Written Off",
+              "nativeQueryRef": "Card Settled Written Off",
               "active": true,
               "displayName": "Written off on settled loans"
             }
@@ -447,7 +447,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -475,27 +475,6 @@
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Settled Written Off"
           }
         }
       ],
@@ -710,8 +689,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Settled Written Off",
-            "id": "field-ed2249e7-5814-5770-ad12-363f3f1745c2",
+            "metadata": "_Measures.Card Settled Written Off",
+            "id": "field-92c05b40-9fc2-542e-b40b-d53ba865c2e9",
             "order": 0
           }
         }
@@ -800,7 +779,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Settled Written Off"
+            "metadata": "_Measures.Card Settled Written Off"
           }
         }
       ],
@@ -1023,7 +1002,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Settled Written Off"
+            "metadata": "_Measures.Card Settled Written Off"
           }
         }
       ]

@@ -111,11 +111,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Allowance At Year Start"
+                  "Property": "Card Allowance At Year Start"
                 }
               },
-              "queryRef": "_Measures.Allowance At Year Start",
-              "nativeQueryRef": "Allowance At Year Start",
+              "queryRef": "_Measures.Card Allowance At Year Start",
+              "nativeQueryRef": "Card Allowance At Year Start",
               "active": true,
               "displayName": "Opening allowance"
             },
@@ -127,11 +127,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Charge This Year"
+                  "Property": "Card Charge This Year"
                 }
               },
-              "queryRef": "_Measures.Charge This Year",
-              "nativeQueryRef": "Charge This Year",
+              "queryRef": "_Measures.Card Charge This Year",
+              "nativeQueryRef": "Card Charge This Year",
               "active": true,
               "displayName": "Charge to profit, this year"
             },
@@ -143,11 +143,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Written Off This Year"
+                  "Property": "Card Written Off This Year"
                 }
               },
-              "queryRef": "_Measures.Written Off This Year",
-              "nativeQueryRef": "Written Off This Year",
+              "queryRef": "_Measures.Card Written Off This Year",
+              "nativeQueryRef": "Card Written Off This Year",
               "active": true,
               "displayName": "Written off, this year"
             },
@@ -159,11 +159,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Allowance"
+                  "Property": "Card Allowance"
                 }
               },
-              "queryRef": "_Measures.Allowance",
-              "nativeQueryRef": "Allowance",
+              "queryRef": "_Measures.Card Allowance",
+              "nativeQueryRef": "Card Allowance",
               "active": true,
               "displayName": "Closing allowance"
             }
@@ -447,7 +447,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -475,90 +475,6 @@
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Allowance At Year Start"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Charge This Year"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Written Off This Year"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Allowance"
           }
         }
       ],
@@ -689,8 +605,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Allowance At Year Start",
-            "id": "field-215b5f3d-8784-58e3-b667-19c4cbb972a2",
+            "metadata": "_Measures.Card Allowance At Year Start",
+            "id": "field-e918d062-7041-504f-975f-981718d8e090",
             "order": 0
           }
         },
@@ -717,8 +633,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Charge This Year",
-            "id": "field-9e4b7d4e-a92c-5b7e-a8ea-d0aacc4f1317",
+            "metadata": "_Measures.Card Charge This Year",
+            "id": "field-aa971187-e13e-5bbc-8c36-2d8a14b36da0",
             "order": 0
           }
         },
@@ -745,8 +661,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Written Off This Year",
-            "id": "field-8e71e110-2acc-5f93-8794-2cb096688511",
+            "metadata": "_Measures.Card Written Off This Year",
+            "id": "field-891766db-de20-587a-8af7-a899287fd2a8",
             "order": 0
           }
         },
@@ -773,8 +689,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Allowance",
-            "id": "field-6f8d7ca2-c226-51bf-97aa-8b10d8630516",
+            "metadata": "_Measures.Card Allowance",
+            "id": "field-43e030a4-1add-50d2-bfd3-726cc227f61f",
             "order": 0
           }
         }
@@ -821,7 +737,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Allowance At Year Start"
+            "metadata": "_Measures.Card Allowance At Year Start"
           }
         },
         {
@@ -835,7 +751,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Charge This Year"
+            "metadata": "_Measures.Card Charge This Year"
           }
         },
         {
@@ -849,7 +765,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Written Off This Year"
+            "metadata": "_Measures.Card Written Off This Year"
           }
         },
         {
@@ -863,7 +779,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Allowance"
+            "metadata": "_Measures.Card Allowance"
           }
         }
       ],
@@ -943,7 +859,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Allowance At Year Start"
+            "metadata": "_Measures.Card Allowance At Year Start"
           }
         },
         {
@@ -989,7 +905,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Charge This Year"
+            "metadata": "_Measures.Card Charge This Year"
           }
         },
         {
@@ -1035,7 +951,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Written Off This Year"
+            "metadata": "_Measures.Card Written Off This Year"
           }
         },
         {
@@ -1086,7 +1002,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Allowance"
+            "metadata": "_Measures.Card Allowance"
           }
         }
       ]

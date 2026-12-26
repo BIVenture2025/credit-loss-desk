@@ -111,11 +111,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Booked Allowance"
+                  "Property": "Card Booked Allowance"
                 }
               },
-              "queryRef": "_Measures.Booked Allowance",
-              "nativeQueryRef": "Booked Allowance",
+              "queryRef": "_Measures.Card Booked Allowance",
+              "nativeQueryRef": "Card Booked Allowance",
               "active": true,
               "displayName": "Booked allowance"
             },
@@ -127,11 +127,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Stressed Allowance"
+                  "Property": "Card Stressed Allowance"
                 }
               },
-              "queryRef": "_Measures.Stressed Allowance",
-              "nativeQueryRef": "Stressed Allowance",
+              "queryRef": "_Measures.Card Stressed Allowance",
+              "nativeQueryRef": "Card Stressed Allowance",
               "active": true,
               "displayName": "Allowance under this test"
             },
@@ -143,11 +143,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Extra Allowance"
+                  "Property": "Card Extra Allowance"
                 }
               },
-              "queryRef": "_Measures.Extra Allowance",
-              "nativeQueryRef": "Extra Allowance",
+              "queryRef": "_Measures.Card Extra Allowance",
+              "nativeQueryRef": "Card Extra Allowance",
               "active": true,
               "displayName": "Extra needed"
             },
@@ -447,7 +447,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -475,69 +475,6 @@
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Booked Allowance"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Stressed Allowance"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Extra Allowance"
           }
         }
       ],
@@ -668,8 +605,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Booked Allowance",
-            "id": "field-916b2ba9-11bc-5194-8d4b-af92b0262483",
+            "metadata": "_Measures.Card Booked Allowance",
+            "id": "field-a9af7dba-c7d5-5a20-9575-88acff642f08",
             "order": 0
           }
         },
@@ -696,8 +633,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Stressed Allowance",
-            "id": "field-9980a22c-a225-52d2-99e6-58080cce4f9e",
+            "metadata": "_Measures.Card Stressed Allowance",
+            "id": "field-b683c787-4c8e-503b-a4ad-860667247a38",
             "order": 0
           }
         },
@@ -724,8 +661,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Extra Allowance",
-            "id": "field-382d8644-b761-5076-b08d-99362b2e3c9a",
+            "metadata": "_Measures.Card Extra Allowance",
+            "id": "field-af250e20-1f4e-52e8-8b0c-d2e10b2416a7",
             "order": 0
           }
         },
@@ -800,7 +737,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Booked Allowance"
+            "metadata": "_Measures.Card Booked Allowance"
           }
         },
         {
@@ -814,7 +751,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Stressed Allowance"
+            "metadata": "_Measures.Card Stressed Allowance"
           }
         },
         {
@@ -828,7 +765,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Extra Allowance"
+            "metadata": "_Measures.Card Extra Allowance"
           }
         },
         {
@@ -922,7 +859,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Booked Allowance"
+            "metadata": "_Measures.Card Booked Allowance"
           }
         },
         {
@@ -968,7 +905,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Stressed Allowance"
+            "metadata": "_Measures.Card Stressed Allowance"
           }
         },
         {
@@ -1019,7 +956,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Extra Allowance"
+            "metadata": "_Measures.Card Extra Allowance"
           }
         },
         {

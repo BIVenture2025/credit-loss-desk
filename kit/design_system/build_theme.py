@@ -135,7 +135,8 @@ def styles(t):
                          "label": [{"$id": "default", "show": True, "fontFamily": f, "fontSize": s["body"], "position": "aboveValue"}]}
     del out["cardVisual"]["spacing"]
     del out["cardVisual"]["padding"]          # the card and the new slicers do not take it from a theme (official CLI)
-    flat = {**base, "background": [{"show": False}], "border": [{"show": False}], "padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}
+    # no hover buttons: in the service they sit on top of the filter above and catch its click
+    flat = {**base, "visualHeader": [{"show": False}], "background": [{"show": False}], "border": [{"show": False}], "padding": [{"top": 0, "bottom": 0, "left": 0, "right": 0}]}
     items = {"fontFamily": f, "textSize": s["body"], "fontColor": C(t["ink"]), "background": C(t["card"])}
     out["slicer"] = {**flat, "items": [items], "header": [{"show": False, "fontFamily": f, "textSize": s["body"], "fontColor": C(t["ink_2"])}]}
     for v in ("listSlicer", "advancedSlicerVisual", "textbox", "shape"):

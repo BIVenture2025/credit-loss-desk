@@ -1,4 +1,4 @@
-"""The report's 122 measures and 9 DAX functions, each with a description."""
+"""The report's 134 measures and 9 DAX functions, each with a description."""
 FM = {"rm": '"""RM ""#,0"', "rmS": '"""+RM ""#,0;""-RM ""#,0;""RM 0"""', "pct1": "0.0%", "pct2": "0.00%", "pctS": "+0%;-0%;0%", "int": "#,0", "one": "#,0.0", "pts": "+0.0;-0.0;0.0"}
 COLOURS = [("Good", "good"), ("Watch", "watch"), ("Bad", "bad"), ("Quiet", "ink"), ("Bar", "anchor"), ("Muted", "ink_3"), ("Accent", "accent")]
 FUNCTIONS = [
@@ -10,7 +10,7 @@ FUNCTIONS = [
     ("Local.PointsText", "( nowShare : DOUBLE, thenShare : DOUBLE )", "FORMAT ( ( nowShare - thenShare ) * 100, \"+0.00;-0.00;0.00\" ) & \" points since \" & [Text Year Start]", "Change of a share in percentage points since last December. @param nowShare share now. @param thenShare share last December."),
     ("Local.AtRise", "( stepRise : DOUBLE )", "CALCULATE ( [Stressed Allowance], 'Unemployment Rise'[Unemployment Rise] = stepRise )", "The allowance with one rise in unemployment. @param stepRise points added."),
     ("Local.Setting", "( settingName : STRING )", "LOOKUPVALUE ( Setting[Value], Setting[Setting], settingName )", "One value from the settings table. @param settingName the name as stored."),
-    ("Local.Millions", "( amount : DOUBLE )", 'IF ( ABS ( amount ) >= 1000000, FORMAT ( amount, """RM ""#,0,,.0""M""" ), FORMAT ( amount + 0, """RM ""#,0,""K""" ) )', "Ringgit as text: in millions, or in thousands below one million. @param amount ringgit."),
+    ("Local.Millions", "( amount : DOUBLE )", 'SWITCH ( TRUE (), ROUND ( amount, -3 ) = 0, "RM 0", ABS ( amount ) >= 1000000, FORMAT ( amount, """RM ""#,0,,.0""M""" ), FORMAT ( amount, """RM ""#,0,""K""" ) )', "Ringgit as text: in millions, or in thousands below one million. @param amount ringgit."),
     ("Local.NoSliders", "( amountExpr : SCALAR EXPR )", "CALCULATE ( amountExpr, REMOVEFILTERS ( 'Unemployment Rise' ), REMOVEFILTERS ( 'Property Fall' ), REMOVEFILTERS ( 'Worse Weight' ) )", "A stress figure with every slider at rest. @param amountExpr the figure."),
 ]
 M = []
@@ -154,7 +154,7 @@ RETURN
 m("Ref Opening", "Local.ShareText ( [Allowance At Year Start], [Loans At Year Start], \"0.00%\", \" of loans\" )", "", "Card notes", "Opening allowance as a share of loans.")
 m("Ref Charge", "Local.Millions ( [Charge In Month] ) & \" of it in \" & [Text Month]", "", "Card notes", "Charge of the last month.")
 m("Settled This Year", "VAR StartIndex = [Year Start Index]\nVAR LastIndex = [Latest Index]\nRETURN\n\tCALCULATE ( COUNTROWS ( 'Settled Loan' ), REMOVEFILTERS ( 'Month' ), 'Month'[Month Index] > StartIndex, 'Month'[Month Index] <= LastIndex ) + 0", "int", "Movement", "Impaired loans settled this year.")
-m("Ref Written Off", "\"On \" & [Settled This Year] & \" settled loans\"", "", "Card notes", "Number of loans written off this year.")
+m("Ref Written Off", "\"On \" & [Settled This Year] + 0 & IF ( [Settled This Year] = 1, \" settled loan\", \" settled loans\" )", "", "Card notes", "Number of loans written off this year.")
 m("Title Journal", "\"Journal for \" & [Text Month]", "", "Titles", "Title of the journal; names the month.")
 m("Sub Bridge", "[Text Year Start] & \" to \" & [Text Month] & \", RM thousand\"", "", "Titles", "Period and unit of the bridge.")
 # ---- Stages
@@ -173,7 +173,7 @@ RETURN
 	)""", "", "Headlines", "Headline of the Stages page.")
 m("Ref Stage 2", "Local.PointsText ( [Stage 2 Share], [Stage 2 Share At Year Start] )", "", "Card notes", "Stage 2 share in December.")
 m("Ref Worse Count", "\"Of \" & FORMAT ( CALCULATE ( [Loan Count], KEEPFILTERS ( 'Loan'[Stage Last December] = \"Stage 1\" ) ), \"#,0\" ) & \" still open\"", "", "Card notes", "Loans in Stage 1 last December and still open.")
-m("Ref Cover", "\"Stage 3: \" & FORMAT ( [Allowance On Stage 3], \"0.0%\" )", "", "Card notes", "Allowance on impaired loans.")
+m("Ref Cover", "IF ( ISBLANK ( [Allowance On Stage 3] ), \"No loans in Stage 3\", \"Stage 3: \" & FORMAT ( [Allowance On Stage 3], \"0.0%\" ) )", "", "Card notes", "Allowance on impaired loans.")
 m("Colour Stage 2 Change", "IF ( [Stage 2 Share] > [Stage 2 Share At Year Start], [Colour Bad], [Colour Good] )", "", "Status", "Red when the Stage 2 share rose since December.")
 m("Sub Month RM", "[Text Month] & \", RM thousand\"", "", "Titles", "Month and unit.")
 m("Sub Matrix", "\"Number of loans still open in \" & [Text Month]", "", "Titles", "What the table counts.")
@@ -212,4 +212,7 @@ m("Ref Happened", "FORMAT ( DIVIDE ( [Defaults Happened] - [Defaults Expected], 
 m("Ref Score", "FORMAT ( Local.Setting ( \"Ranking score, training loans\" ), \"0.00\" ) & \" in training; 0.50 is guessing\"", "", "Card notes", "The score on the training loans.")
 m("Ref Settled", "Local.Millions ( [Settled Expected] ) & \" expected\"", "", "Card notes", "Loss expected on settled loans.")
 m("Colour Happened", "IF ( [Defaults Happened] > [Defaults Expected], [Colour Bad], [Colour Good] )", "", "Status", "Red when more loans defaulted than expected.")
+# ---- amounts on cards: in millions, or in thousands when a filter makes them small
+for _n, _sign in [(x, 0) for x in ("Loans", "Allowance", "Worse Case Allowance", "Allowance At Year Start", "Written Off This Year", "Booked Allowance", "Stressed Allowance", "Call First Balance", "Extra If Impaired", "Settled Written Off")] + [("Charge This Year", 1), ("Extra Allowance", 1)]:
+    m("Card " + _n, (f'IF ( ROUND ( [{_n}], -3 ) > 0, "+", "" ) & ' if _sign else "") + f"Local.Millions ( [{_n}] )", "", "Card figures", f"{_n}, as text for a card: millions, or thousands below one million.")
 MEASURES = M

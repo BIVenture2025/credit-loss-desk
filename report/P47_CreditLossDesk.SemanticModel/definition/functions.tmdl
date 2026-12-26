@@ -49,7 +49,7 @@ function 'Local.Setting' =
 /// Ringgit as text: in millions, or in thousands below one million. @param amount ringgit.
 function 'Local.Millions' =
 		( amount : DOUBLE ) =>
-			IF ( ABS ( amount ) >= 1000000, FORMAT ( amount, """RM ""#,0,,.0""M""" ), FORMAT ( amount + 0, """RM ""#,0,""K""" ) )
+			SWITCH ( TRUE (), ROUND ( amount, -3 ) = 0, "RM 0", ABS ( amount ) >= 1000000, FORMAT ( amount, """RM ""#,0,,.0""M""" ), FORMAT ( amount, """RM ""#,0,""K""" ) )
 	lineageTag: a19af633-f015-5db3-9b97-f4d951f31508
 
 /// A stress figure with every slider at rest. @param amountExpr the figure.

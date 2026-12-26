@@ -127,11 +127,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Call First Balance"
+                  "Property": "Card Call First Balance"
                 }
               },
-              "queryRef": "_Measures.Call First Balance",
-              "nativeQueryRef": "Call First Balance",
+              "queryRef": "_Measures.Card Call First Balance",
+              "nativeQueryRef": "Card Call First Balance",
               "active": true,
               "displayName": "Balance of these loans"
             },
@@ -143,11 +143,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Extra If Impaired"
+                  "Property": "Card Extra If Impaired"
                 }
               },
-              "queryRef": "_Measures.Extra If Impaired",
-              "nativeQueryRef": "Extra If Impaired",
+              "queryRef": "_Measures.Card Extra If Impaired",
+              "nativeQueryRef": "Card Extra If Impaired",
               "active": true,
               "displayName": "Extra allowance if all become impaired"
             },
@@ -447,7 +447,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -475,48 +475,6 @@
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Call First Balance"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Extra If Impaired"
           }
         }
       ],
@@ -675,8 +633,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Call First Balance",
-            "id": "field-0f9172e4-e4ff-5d9d-ae6b-8779a4c0c92a",
+            "metadata": "_Measures.Card Call First Balance",
+            "id": "field-105ed247-e496-5a5a-a121-78a19f240a49",
             "order": 0
           }
         },
@@ -703,8 +661,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Extra If Impaired",
-            "id": "field-bfab10bf-0d80-5911-86f1-1952efe3efb2",
+            "metadata": "_Measures.Card Extra If Impaired",
+            "id": "field-66923b46-c72c-5c49-a22a-26059065c886",
             "order": 0
           }
         },
@@ -793,7 +751,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Call First Balance"
+            "metadata": "_Measures.Card Call First Balance"
           }
         },
         {
@@ -807,7 +765,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Extra If Impaired"
+            "metadata": "_Measures.Card Extra If Impaired"
           }
         },
         {
@@ -947,7 +905,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Call First Balance"
+            "metadata": "_Measures.Card Call First Balance"
           }
         },
         {
@@ -993,7 +951,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Extra If Impaired"
+            "metadata": "_Measures.Card Extra If Impaired"
           }
         },
         {

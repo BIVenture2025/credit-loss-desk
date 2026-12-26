@@ -556,7 +556,7 @@ table _Measures
 		lineageTag: bfd0af6c-b02f-5982-bf76-fd4b2164d754
 
 	/// Number of loans written off this year.
-	measure 'Ref Written Off' = "On " & [Settled This Year] & " settled loans"
+	measure 'Ref Written Off' = "On " & [Settled This Year] + 0 & IF ( [Settled This Year] = 1, " settled loan", " settled loans" )
 		displayFolder: Card notes
 		lineageTag: aeeb5b71-666e-55ac-bbf0-a31b50b95f39
 
@@ -626,7 +626,7 @@ table _Measures
 		lineageTag: a96273f2-7bae-551e-a868-4911799e26f8
 
 	/// Allowance on impaired loans.
-	measure 'Ref Cover' = "Stage 3: " & FORMAT ( [Allowance On Stage 3], "0.0%" )
+	measure 'Ref Cover' = IF ( ISBLANK ( [Allowance On Stage 3] ), "No loans in Stage 3", "Stage 3: " & FORMAT ( [Allowance On Stage 3], "0.0%" ) )
 		displayFolder: Card notes
 		lineageTag: b00022de-f1c8-5030-957a-b25dfceea28b
 
@@ -814,6 +814,66 @@ table _Measures
 	measure 'Colour Happened' = IF ( [Defaults Happened] > [Defaults Expected], [Colour Bad], [Colour Good] )
 		displayFolder: Status
 		lineageTag: 0a4b5608-48b0-5453-93ac-c6b7b27b0bb4
+
+	/// Loans, as text for a card: millions, or thousands below one million.
+	measure 'Card Loans' = Local.Millions ( [Loans] )
+		displayFolder: Card figures
+		lineageTag: d4beccf2-d5be-5ebd-b907-4389f535df11
+
+	/// Allowance, as text for a card: millions, or thousands below one million.
+	measure 'Card Allowance' = Local.Millions ( [Allowance] )
+		displayFolder: Card figures
+		lineageTag: c1dda621-8392-5910-a7ce-67bb11ee012a
+
+	/// Worse Case Allowance, as text for a card: millions, or thousands below one million.
+	measure 'Card Worse Case Allowance' = Local.Millions ( [Worse Case Allowance] )
+		displayFolder: Card figures
+		lineageTag: d7408ebc-8bf0-5e20-9db2-e4336b8fdcc5
+
+	/// Allowance At Year Start, as text for a card: millions, or thousands below one million.
+	measure 'Card Allowance At Year Start' = Local.Millions ( [Allowance At Year Start] )
+		displayFolder: Card figures
+		lineageTag: ed4ff75d-6d0e-5b98-b55f-4ac6fb9e9ea7
+
+	/// Written Off This Year, as text for a card: millions, or thousands below one million.
+	measure 'Card Written Off This Year' = Local.Millions ( [Written Off This Year] )
+		displayFolder: Card figures
+		lineageTag: 84744998-32f1-5772-bcef-0a3dc4693e7f
+
+	/// Booked Allowance, as text for a card: millions, or thousands below one million.
+	measure 'Card Booked Allowance' = Local.Millions ( [Booked Allowance] )
+		displayFolder: Card figures
+		lineageTag: dd960e1f-7a83-55f8-9415-bafeb3d50445
+
+	/// Stressed Allowance, as text for a card: millions, or thousands below one million.
+	measure 'Card Stressed Allowance' = Local.Millions ( [Stressed Allowance] )
+		displayFolder: Card figures
+		lineageTag: 20879c82-32d0-55e1-a3f2-5765cc0e6f4f
+
+	/// Call First Balance, as text for a card: millions, or thousands below one million.
+	measure 'Card Call First Balance' = Local.Millions ( [Call First Balance] )
+		displayFolder: Card figures
+		lineageTag: 0a85e414-0798-5b88-b6fd-a77e4bf53eb1
+
+	/// Extra If Impaired, as text for a card: millions, or thousands below one million.
+	measure 'Card Extra If Impaired' = Local.Millions ( [Extra If Impaired] )
+		displayFolder: Card figures
+		lineageTag: f808da84-34b3-5be0-9605-959de0fca4fa
+
+	/// Settled Written Off, as text for a card: millions, or thousands below one million.
+	measure 'Card Settled Written Off' = Local.Millions ( [Settled Written Off] )
+		displayFolder: Card figures
+		lineageTag: 0f41635e-d102-55eb-813a-e1e51a152a7e
+
+	/// Charge This Year, as text for a card: millions, or thousands below one million.
+	measure 'Card Charge This Year' = IF ( ROUND ( [Charge This Year], -3 ) > 0, "+", "" ) & Local.Millions ( [Charge This Year] )
+		displayFolder: Card figures
+		lineageTag: f400a493-46a5-5ffa-ab4c-5ac98b1b995a
+
+	/// Extra Allowance, as text for a card: millions, or thousands below one million.
+	measure 'Card Extra Allowance' = IF ( ROUND ( [Extra Allowance], -3 ) > 0, "+", "" ) & Local.Millions ( [Extra Allowance] )
+		displayFolder: Card figures
+		lineageTag: 1de0d546-d358-5288-90db-154130602f94
 
 	/// From the design system: good.
 	measure 'Colour Good' = "#2E7547" // dax-ok: STATIC_TEXT a palette colour

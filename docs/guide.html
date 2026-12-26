@@ -120,7 +120,7 @@ footer{border-top:1px solid var(--line);padding-top:26px;margin-top:56px;font-si
 <p class="lede">Is the loan loss allowance enough, what moved it, and what if the economy turns?</p>
 <div class="facts"><div class="fact"><b>RM 7.4M</b><span>allowance in October 2026, up 89% since December</span></div><div class="fact"><b>RM 13.3M</b><span>with unemployment up 2 points and property down 20%</span></div><div class="fact"><b>117,303</b><span>loan allowances equal a second calculation</span></div></div>
 <p class="plain" style="margin-top:22px"><b>The lender is invented and all loans are made up.</b> The unemployment rate is real. You can open the finished report in five minutes, or build all of it in about an hour.</p>
-<p><a href="https://github.com/BIVenture2025/credit-loss-desk"><b>Source on GitHub</b></a> &middot; <a href="https://github.com/BIVenture2025/credit-loss-desk/archive/refs/heads/main.zip">Download ZIP</a> &middot; <a href="https://github.com/BIVenture2025/credit-loss-desk/blob/main/docs/BUILD_RECORD.md">Build record</a></p></div></section>
+<p><a href="https://app.powerbi.com/view?r=eyJrIjoiZGEwY2M4MWYtOGI4OS00Nzk4LWFhMDQtYWVhZmMyMThhZGRkIiwidCI6IjQ5MDk0YTAyLTRjNzktNGEyYy1iZDdmLThlZTBmMjgzN2Y0MSJ9"><b>Open the live report</b></a> &middot; <a href="https://github.com/BIVenture2025/credit-loss-desk"><b>Source on GitHub</b></a> &middot; <a href="https://github.com/BIVenture2025/credit-loss-desk/archive/refs/heads/main.zip">Download ZIP</a> &middot; <a href="https://github.com/BIVenture2025/credit-loss-desk/blob/main/docs/BUILD_RECORD.md">Build record</a></p></div></section>
 
 <section id="s1"><div class="step">
  <div class="shead"><div class="sno">1</div><h3>Get the files and open the report</h3>
@@ -186,7 +186,7 @@ python stress_check.py ../data                # six slider settings, to compare 
  <label class="chk"><input type="checkbox"> done</label></div>
  <p class="meta">about 5 min</p>
  
-<p class="plain">One script writes the whole Power BI project: tables, 122 measures, 9 DAX functions and seven pages.</p>
+<p class="plain">One script writes the whole Power BI project: tables, 134 measures, 9 DAX functions and seven pages.</p>
 <div class="code"><pre># the data travels inside the model: opens anywhere, refreshes in the service
 python build_report.py --engine ../kit --out ../report --embed ../data
 
@@ -206,7 +206,7 @@ python deploy.py report
 python deploy.py dax ../checks/facts.dax      # writes ../checks/facts_result.json
 python ../checks/answer_check.py facts ../checks/facts.json ../checks/facts_result.json     # 68 of 68</pre></div>
 <p>The query asks the published model for 68 figures. The expected values were counted from the raw files, and 21 of them are under a product and region filter.</p>
-<figure><img src="img/stages.jpg" alt="Stages: how much is in Stage 2, why, and in which sectors" loading="lazy"><figcaption>Stages: how much is in Stage 2, why, and in which sectors</figcaption></figure>
+<details class="trap"><summary>Hover buttons that cover the filter above</summary><div class="body"><p>In the service, a visual shows small buttons above itself when you use it. After moving the third slider they sat on the Region filter and took its click. Turn the visual header off for filters and sliders. Desktop does not show this.</p></div></details><details class="trap"><summary>Bold text in a newspaper font</summary><div class="body"><p>On a computer without Windows fonts, <code>Segoe UI Semibold</code> alone falls back to a serif font. Write the whole list, as Desktop does: <code>'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif</code>. Open the public link once on a Mac or a phone.</p></div></details><figure><img src="img/stages.jpg" alt="Stages: how much is in Stage 2, why, and in which sectors" loading="lazy"><figcaption>Stages: how much is in Stage 2, why, and in which sectors</figcaption></figure>
 </div></section>
 <section id="s7"><div class="step">
  <div class="shead"><div class="sno">7</div><h3>Read what the report says about itself</h3>

@@ -111,11 +111,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Loans"
+                  "Property": "Card Loans"
                 }
               },
-              "queryRef": "_Measures.Loans",
-              "nativeQueryRef": "Loans",
+              "queryRef": "_Measures.Card Loans",
+              "nativeQueryRef": "Card Loans",
               "active": true,
               "displayName": "Loans outstanding"
             },
@@ -127,11 +127,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Allowance"
+                  "Property": "Card Allowance"
                 }
               },
-              "queryRef": "_Measures.Allowance",
-              "nativeQueryRef": "Allowance",
+              "queryRef": "_Measures.Card Allowance",
+              "nativeQueryRef": "Card Allowance",
               "active": true,
               "displayName": "Allowance for losses"
             },
@@ -159,11 +159,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Worse Case Allowance"
+                  "Property": "Card Worse Case Allowance"
                 }
               },
-              "queryRef": "_Measures.Worse Case Allowance",
-              "nativeQueryRef": "Worse Case Allowance",
+              "queryRef": "_Measures.Card Worse Case Allowance",
+              "nativeQueryRef": "Card Worse Case Allowance",
               "active": true,
               "displayName": "Allowance in the worse case"
             }
@@ -447,7 +447,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
                 }
               }
             },
@@ -475,69 +475,6 @@
           },
           "selector": {
             "id": "default"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Loans"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Allowance"
-          }
-        },
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1000000D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.Worse Case Allowance"
           }
         }
       ],
@@ -668,8 +605,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Loans",
-            "id": "field-0643af19-cef5-5431-a5ed-89a96e530abb",
+            "metadata": "_Measures.Card Loans",
+            "id": "field-7c984ca0-d663-5670-aac7-6d25cb007f7e",
             "order": 0
           }
         },
@@ -696,8 +633,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Allowance",
-            "id": "field-6f8d7ca2-c226-51bf-97aa-8b10d8630516",
+            "metadata": "_Measures.Card Allowance",
+            "id": "field-43e030a4-1add-50d2-bfd3-726cc227f61f",
             "order": 0
           }
         },
@@ -752,8 +689,8 @@
                 }
               }
             ],
-            "metadata": "_Measures.Worse Case Allowance",
-            "id": "field-3a19462a-2fd7-5140-be1f-22914e0dd17d",
+            "metadata": "_Measures.Card Worse Case Allowance",
+            "id": "field-1dde8472-e07f-544b-8642-7a2f5ad82838",
             "order": 0
           }
         }
@@ -800,7 +737,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Loans"
+            "metadata": "_Measures.Card Loans"
           }
         },
         {
@@ -814,7 +751,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Allowance"
+            "metadata": "_Measures.Card Allowance"
           }
         },
         {
@@ -842,7 +779,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Worse Case Allowance"
+            "metadata": "_Measures.Card Worse Case Allowance"
           }
         }
       ],
@@ -922,7 +859,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Loans"
+            "metadata": "_Measures.Card Loans"
           }
         },
         {
@@ -973,7 +910,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Allowance"
+            "metadata": "_Measures.Card Allowance"
           }
         },
         {
@@ -1070,7 +1007,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Worse Case Allowance"
+            "metadata": "_Measures.Card Worse Case Allowance"
           }
         }
       ]

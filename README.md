@@ -7,7 +7,7 @@ default model was wrong.
 **Seri Lembayung Credit is an invented lender and all 5,181 loans are made up.** The monthly unemployment rate is real
 (Department of Statistics Malaysia, OpenDOSM, CC BY 4.0).
 
-
+**[Open the live report](https://app.powerbi.com/view?r=eyJrIjoiZGEwY2M4MWYtOGI4OS00Nzk4LWFhMDQtYWVhZmMyMThhZGRkIiwidCI6IjQ5MDk0YTAyLTRjNzktNGEyYy1iZDdmLThlZTBmMjgzN2Y0MSJ9)**, no sign-in needed.
 
 **Rebuild guide:** https://biventure2025.github.io/credit-loss-desk/docs/guide.html
 
@@ -36,7 +36,7 @@ inside the model, so there is no path to set and nothing to sign in to.
 | `engine/settings.py` | Every assumption in one place: scenario weights, stage rules, loss floors |
 | `engine/recount.py`, `engine/stress_check.py` | A second calculation, written apart from the first |
 | `data/` | The unemployment rate. The loan files appear here when you run `build_data.py` |
-| `report/` | The finished Power BI project: 122 measures, 9 DAX functions, 7 pages |
+| `report/` | The finished Power BI project: 134 measures, 9 DAX functions, 7 pages |
 | `checks/` | 68 expected figures, the query that reads them from the model, and the tool that compares |
 | `service/` | A script that puts the model and report in your own Power BI workspace |
 | `kit/` | The theme generator and helpers the page builder uses |

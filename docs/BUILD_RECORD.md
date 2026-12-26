@@ -18,6 +18,9 @@ Built and published on 26 and 27 December 2026.
 | Three bars highlighted, not one | Looking at the page: a sort column kept its filter inside the measure |
 | Slider handles stood at the left end | Looking at the page: the slider column needs a `ParameterMetadata` property |
 | A group with no impaired loans showed an empty share, not 0.00% | Reading the raw query result of the published model |
+| The third slider's hover buttons covered the Region filter | Using the published report by hand |
+| Cards read "+RM 0.0M" when a filter made the amount small | Using the published report by hand, with a product and a region picked |
+| Bold text fell back to a serif font without Windows fonts | Opening the public link in a browser on another system |
 
 ## Assumptions
 All in `engine/settings.py`, and listed on the report's Guide page. The 30-day and 90-day lateness rules follow MFRS 9. The scenario weights
