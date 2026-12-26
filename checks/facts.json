@@ -1,0 +1,481 @@
+{
+ "facts": [
+  {
+   "id": "loans",
+   "dax": "CALCULATE ( [Loans] )",
+   "value": 558255790.11,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "loans Dec",
+   "dax": "CALCULATE ( [Loans At Year Start] )",
+   "value": 509191811.93,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "allowance",
+   "dax": "CALCULATE ( [Allowance] )",
+   "value": 7432630.32,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "allowance Dec",
+   "dax": "CALCULATE ( [Allowance At Year Start] )",
+   "value": 3923372.48,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "stage 2 share",
+   "dax": "CALCULATE ( [Stage 2 Share] )",
+   "value": 0.09078,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "impaired share",
+   "dax": "CALCULATE ( [Impaired Share] )",
+   "value": 0.012921,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "impaired Dec",
+   "dax": "CALCULATE ( [Impaired Share At Year Start] )",
+   "value": 0.013246,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "charge year",
+   "dax": "CALCULATE ( [Charge This Year] )",
+   "value": 4481241.24,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "written off year",
+   "dax": "CALCULATE ( [Written Off This Year] )",
+   "value": 971983.4,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "movement closes",
+   "dax": "CALCULATE ( [Movement Check] )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "charge month",
+   "dax": "CALCULATE ( [Charge In Month] )",
+   "value": 1408300.32,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "stage 2 cover",
+   "dax": "CALCULATE ( [Allowance On Stage 2] )",
+   "value": 0.084145,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "left stage 1",
+   "dax": "CALCULATE ( [Loans Worse Since December] )",
+   "value": 240.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "call first",
+   "dax": "CALCULATE ( [Call First Count] )",
+   "value": 127.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "call balance",
+   "dax": "CALCULATE ( [Call First Balance] )",
+   "value": 25480168.82,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "at stake",
+   "dax": "CALCULATE ( [Extra If Impaired] )",
+   "value": 6948514.11,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "top five",
+   "dax": "CALCULATE ( [Top Five Loans] )",
+   "value": 13362917.26,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "defaults expected",
+   "dax": "CALCULATE ( [Defaults Expected] )",
+   "value": 39.992493,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "defaults happened",
+   "dax": "CALCULATE ( [Defaults Happened] )",
+   "value": 53.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "settled expected",
+   "dax": "CALCULATE ( [Settled Expected] )",
+   "value": 3056596.22,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "settled written off",
+   "dax": "CALCULATE ( [Settled Written Off] )",
+   "value": 2699063.49,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: loans",
+   "dax": "CALCULATE ( [Loans], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 16056851.82,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: loans Dec",
+   "dax": "CALCULATE ( [Loans At Year Start], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 14526872.72,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: allowance",
+   "dax": "CALCULATE ( [Allowance], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 374404.83,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: allowance Dec",
+   "dax": "CALCULATE ( [Allowance At Year Start], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 468964.88,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: stage 2 share",
+   "dax": "CALCULATE ( [Stage 2 Share], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.28757,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: impaired share",
+   "dax": "CALCULATE ( [Impaired Share], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.0,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: impaired Dec",
+   "dax": "CALCULATE ( [Impaired Share At Year Start], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.01654,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: charge year",
+   "dax": "CALCULATE ( [Charge This Year], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 45072.47,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: written off year",
+   "dax": "CALCULATE ( [Written Off This Year], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 139632.52,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: movement closes",
+   "dax": "CALCULATE ( [Movement Check], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.0,
+   "tol": 0.5,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: charge month",
+   "dax": "CALCULATE ( [Charge In Month], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 1734.93,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: stage 2 cover",
+   "dax": "CALCULATE ( [Allowance On Stage 2], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.059341,
+   "tol": 1e-06,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: left stage 1",
+   "dax": "CALCULATE ( [Loans Worse Since December], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 13.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: call first",
+   "dax": "CALCULATE ( [Call First Count], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 6.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: call balance",
+   "dax": "CALCULATE ( [Call First Balance], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 1470949.22,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: at stake",
+   "dax": "CALCULATE ( [Extra If Impaired], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 638470.74,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: top five",
+   "dax": "CALCULATE ( [Top Five Loans], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 3123052.35,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: defaults expected",
+   "dax": "CALCULATE ( [Defaults Expected], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.701569,
+   "tol": 0.0001,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: defaults happened",
+   "dax": "CALCULATE ( [Defaults Happened], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 0.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: settled expected",
+   "dax": "CALCULATE ( [Settled Expected], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 156313.44,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "SME revolving, Johor: settled written off",
+   "dax": "CALCULATE ( [Settled Written Off], 'Product'[Product] = \"SME revolving credit\", 'Loan'[Region] = \"Johor\" )",
+   "value": 162328.94,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Loans repaid",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Loans repaid\" )",
+   "value": -199634.88,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Loss at settlement",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Loss at settlement\" )",
+   "value": -221622.25,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Moved back",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Moved back\" )",
+   "value": -827144.11,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Moved to Stage 2",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Moved to Stage 2\" )",
+   "value": 4326389.18,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Moved to Stage 3",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Moved to Stage 3\" )",
+   "value": 251059.73,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause New loans",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"New loans\" )",
+   "value": 240713.03,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Risk, repayments",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Risk, repayments\" )",
+   "value": 779245.94,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "cause Unemployment",
+   "dax": "CALCULATE ( [Charge This Year], 'Cause'[Cause] = \"Unemployment\" )",
+   "value": 132234.6,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "reason 2",
+   "dax": "CALCULATE ( [Stage 2 Loans], Reason[Reason Order] = 2 )",
+   "value": 7480228.31,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "reason 3",
+   "dax": "CALCULATE ( [Stage 2 Loans], Reason[Reason Order] = 3 )",
+   "value": 883306.45,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "reason 4",
+   "dax": "CALCULATE ( [Stage 2 Loans], Reason[Reason Order] = 4 )",
+   "value": 17666344.39,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "reason 5",
+   "dax": "CALCULATE ( [Stage 2 Loans], Reason[Reason Order] = 5 )",
+   "value": 24648774.69,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "New this year to 1",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"New this year\", 'Stage'[Stage Number] = 1 )",
+   "value": 555.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "New this year to 2",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"New this year\", 'Stage'[Stage Number] = 2 )",
+   "value": 41.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 1 to 1",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 1\", 'Stage'[Stage Number] = 1 )",
+   "value": 2378.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 1 to 2",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 1\", 'Stage'[Stage Number] = 2 )",
+   "value": 214.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 1 to 3",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 1\", 'Stage'[Stage Number] = 3 )",
+   "value": 26.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 2 to 1",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 2\", 'Stage'[Stage Number] = 1 )",
+   "value": 125.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 2 to 2",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 2\", 'Stage'[Stage Number] = 2 )",
+   "value": 48.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 2 to 3",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 2\", 'Stage'[Stage Number] = 3 )",
+   "value": 17.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 3 to 1",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 3\", 'Stage'[Stage Number] = 1 )",
+   "value": 10.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 3 to 2",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 3\", 'Stage'[Stage Number] = 2 )",
+   "value": 2.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "Stage 3 to 3",
+   "dax": "CALCULATE ( [Loan Count], 'Loan'[Stage Last December] = \"Stage 3\", 'Stage'[Stage Number] = 3 )",
+   "value": 8.0,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "June 2024 allowance",
+   "dax": "CALCULATE ( [Allowance], 'Month'[Month End] = DATE ( 2024, 6, 30 ) )",
+   "value": 2911428.04,
+   "tol": 0.01,
+   "source": "facts.py"
+  },
+  {
+   "id": "journal debit",
+   "dax": "[Journal Debit]",
+   "value": 1483799.95,
+   "tol": 0.05,
+   "source": "facts.py"
+  },
+  {
+   "id": "journal credit",
+   "dax": "[Journal Credit]",
+   "value": 1483799.95,
+   "tol": 0.05,
+   "source": "facts.py"
+  }
+ ],
+ "outcomes": {}
+}

@@ -1,0 +1,68 @@
+/// The three outlooks, their weights and how far they move from today.
+table Scenario
+	lineageTag: 19f40414-8515-5c68-aa80-82e72c669c93
+
+	column Scenario
+		isKey
+		dataType: string
+		lineageTag: 157f6dfd-c828-5021-88e6-f0203a787464
+		summarizeBy: none
+		sourceColumn: Scenario
+		sortByColumn: 'Scenario Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scenario Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 962cd05a-be23-5321-ac97-84caad5f1cc4
+		summarizeBy: none
+		sourceColumn: Scenario Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weight
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 384d6e61-2acd-5af7-a321-5abe9b4658d6
+		summarizeBy: none
+		sourceColumn: Weight
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unemployment Change'
+		dataType: double
+		isHidden
+		formatString: +0.0;-0.0;0.0
+		lineageTag: f83d1c8a-c6c3-508f-8542-ad1bfe0e54b4
+		summarizeBy: none
+		sourceColumn: Unemployment Change
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Property Price Change'
+		dataType: double
+		isHidden
+		formatString: +0%;-0%;0%
+		lineageTag: ea1cdbd2-b12a-53ff-a9ff-f05e3c2fc5b5
+		summarizeBy: none
+		sourceColumn: Property Price Change
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scenario = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "H4sIAAAAAAAC/y2LQQqDMBRE9zlFDvAbEmt6AHuAClJcBx00UBP5/Rtv329xMfDmMTNMKIlzpeEC++IZTCPysgq9C7b9U48NRexzTWUB9Vx3sBy25zzhsqaDiP4CeRci3bxrlXw0XfqCGuXH2c+YsbK6u3ITKbj/OkTzAzajVtiLAAAA"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Scenario", type text}, {"Scenario Order", Int64.Type}, {"Weight", type number}, {"Unemployment Change", type number}, {"Property Price Change", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

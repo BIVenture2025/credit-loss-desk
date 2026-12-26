@@ -1,0 +1,7 @@
+data/*.csv
+!data/lfs_month.csv
+data/model.json
+__pycache__/
+service/deploy_state.json
+checks/facts_result.json
+.pbi/

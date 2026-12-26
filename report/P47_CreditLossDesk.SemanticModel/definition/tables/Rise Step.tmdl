@@ -1,0 +1,24 @@
+/// The points on the stress curve.
+table 'Rise Step'
+	lineageTag: 7155f33c-056b-5047-acc8-cff531d5a830
+
+	column 'Rise Step'
+		dataType: double
+		formatString: +0.0;-0.0;0.0
+		lineageTag: 414b68b7-fc13-51e2-8d8a-3fc1d98f47aa
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Rise Step' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 4, 0.5 )
+
+	annotation PBI_Id = 2262f2e759e45de38dd619d9e2c80030
+

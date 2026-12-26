@@ -1,0 +1,24 @@
+/// Percent taken off property prices in every scenario. Set by a slider.
+table 'Property Fall'
+	lineageTag: 8a659d2d-8844-5224-a344-bdd4fc9d3af0
+
+	column 'Property Fall'
+		dataType: int64
+		formatString: 0
+		lineageTag: a7c06b1d-1d4f-5507-81c0-19ed877745c7
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Property Fall' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 40, 5 )
+
+	annotation PBI_Id = 62db1e8d8e235cd7af2921d5965b7308
+

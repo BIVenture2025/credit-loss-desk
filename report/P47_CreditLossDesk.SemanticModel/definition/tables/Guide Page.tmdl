@@ -1,0 +1,51 @@
+/// What each page answers.
+table 'Guide Page'
+	lineageTag: 3a317554-c31a-5323-bd55-9e9ab731c960
+
+	column Order
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c8f4ee09-4767-52a7-b668-18ff01f559f3
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Page
+		dataType: string
+		lineageTag: e591a7c9-025f-5640-916c-54586fc06149
+		summarizeBy: none
+		sourceColumn: Page
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Question
+		dataType: string
+		lineageTag: 49112fe8-c890-5c9c-bec8-b50fd37fecda
+		summarizeBy: none
+		sourceColumn: Question
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'How to use it'
+		dataType: string
+		lineageTag: 5feec0cf-2a3e-53ca-a192-93e1266cf55d
+		summarizeBy: none
+		sourceColumn: How to use it
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Guide Page' = m
+		mode: import
+		source =
+				let
+				    Rows = {{1,"Overview","Is the book getting worse, and is the allowance enough?","Start here. Figures are for the last month end."},{2,"Movement","What moved the allowance this year?","Read the bridge from left to right. The journal is ready to post."},{3,"Stages","Which loans changed stage, and why?","Find where Stage 2 is growing."},{4,"Stress test","What if the economy turns?","Move a slider. Every loan is recalculated."},{5,"Watch list","Which borrowers come first?","Call from the top of the table."},{6,"Model","Did the default model get it right?","Compare forecast and outcome by product."}},
+				    Result = #table(type table [Order = Int64.Type, Page = text, Question = text, #"How to use it" = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

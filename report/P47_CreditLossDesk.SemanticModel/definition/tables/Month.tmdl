@@ -1,0 +1,76 @@
+/// One row per month end, with the real unemployment rate (DOSM).
+table Month
+	lineageTag: a87be52b-5513-5235-b9b7-f0afd02ce917
+
+	column 'Month End'
+		isKey
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1cc2c497-6dce-5ce4-a4c9-fd44bc5a0b8c
+		summarizeBy: none
+		sourceColumn: Month End
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: cfbc28e6-df40-5e7b-83b9-f0c1d6bca5d9
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8c9d88a4-2c95-5919-8d6f-38e866cef0ac
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		dataType: string
+		lineageTag: dd657adb-2738-5904-8972-94ded3c29ae7
+		summarizeBy: none
+		sourceColumn: Month Name
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Index'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d4002bb1-323a-5b99-9e47-55a9b7434992
+		summarizeBy: none
+		sourceColumn: Month Index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unemployment Rate'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 23eb02e3-9a42-580c-bd33-a74f7a2a0b2b
+		summarizeBy: none
+		sourceColumn: Unemployment Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "H4sIAAAAAAAC/03SwWrDMAzG8fueog+glEiKneRY2AYrtIONHXZsV7MdmrSUdKxvv7iWZd0Sfnwm+ePNaZx+Fk/jAT7D7gKb++v2OuyDvuyGII8v4yH8wccYhvPxdBvCOC3edlN4oJq4Qqy4hvgIiLA9/QICL1mQKkZBgsfwBZSxqWoUbObJejcCG6OK+mQEz2EPjTHWHcNm/npnrJGvaebF6nwBb8zpzs27G7TGvO48rK8jdMZa3bWzHaE31ql1sLp+A9YzkmCvh/bwHs4xkCLW5e9reP2aYqGiqNNclY1S2aasGPtgVFe6OumKzuActkuYwqI3yLpMZbE1mNM6SYudQafL1BZ7g16XKS7FSLVgq8tUl9Bgp5jyEhns9diUl7ig5nU5b7wuqqhTyRt7LHtRKlu5tT6rL3m95KXWYM7rJW98U2RdprzxiivmvF7yskbyJa+XvIwGvS5TXiaDrS5TXmaDnWLKy435oF6PTXnZFdS8Pudlfz/3H7skFPdZBAAA"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month End", type date}, {"Year", Int64.Type}, {"Month Number", Int64.Type}, {"Month Name", type text}, {"Month Index", Int64.Type}, {"Unemployment Rate", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,24 @@
+/// Points added to unemployment in every scenario. Set by a slider.
+table 'Unemployment Rise'
+	lineageTag: 046293cc-d75b-536c-a719-a2dceb4fcecb
+
+	column 'Unemployment Rise'
+		dataType: double
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 8011b516-51cf-59e8-bacd-6aec540aa817
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Unemployment Rise' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 4, 0.25 )
+
+	annotation PBI_Id = c3342309ba495defbecc354915533fba
+

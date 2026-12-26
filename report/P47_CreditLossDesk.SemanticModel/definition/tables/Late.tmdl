@@ -1,0 +1,35 @@
+/// How late the payments are.
+table Late
+	lineageTag: fd74d838-e0c0-54b8-a1f5-c4e7230a49fa
+
+	column Late
+		dataType: string
+		lineageTag: 699cc519-c407-5cb6-a1d0-8285b72bf809
+		summarizeBy: none
+		sourceColumn: Late
+		sortByColumn: 'Late Step'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Late Step'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b7c0558-e0e9-57a2-9f64-7e87a5601ef8
+		summarizeBy: none
+		sourceColumn: Late Step
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Late = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Up to date",0},{"1 to 30 days",1},{"31 to 60 days",2},{"61 to 90 days",3},{"Over 90 days",4}},
+				    Result = #table(type table [Late = text, #"Late Step" = Int64.Type], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

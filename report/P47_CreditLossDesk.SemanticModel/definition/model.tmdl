@@ -1,0 +1,40 @@
+model Model
+	culture: en-MY
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-MY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Month", "Product", "Loan", "Cause", "Scenario", "Setting", "Loan Month", "Movement", "Loan Year", "Model Test", "Settled Loan", "Watch Loan", "Reason", "Guide Page", "Word", "Assumption", "Stage", "Late", "Journal Line", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Month
+ref table Product
+ref table Loan
+ref table Cause
+ref table Scenario
+ref table Setting
+ref table 'Loan Month'
+ref table Movement
+ref table 'Loan Year'
+ref table 'Model Test'
+ref table 'Settled Loan'
+ref table 'Watch Loan'
+ref table Reason
+ref table 'Guide Page'
+ref table Word
+ref table Assumption
+ref table Stage
+ref table Late
+ref table 'Journal Line'
+ref table _Measures
+ref table 'Unemployment Rise'
+ref table 'Property Fall'
+ref table 'Worse Weight'
+ref table 'Rise Step'
+

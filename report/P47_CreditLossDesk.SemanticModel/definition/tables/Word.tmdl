@@ -1,0 +1,32 @@
+/// Terms used in the report.
+table Word
+	lineageTag: 29fe4575-0234-5914-819e-345be44f8932
+
+	column Term
+		isKey
+		dataType: string
+		lineageTag: 669ebc20-470a-51e4-a1ce-8b495ff3ac25
+		summarizeBy: none
+		sourceColumn: Term
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meaning
+		dataType: string
+		lineageTag: e3b502ed-7c94-543c-9522-b92831527af4
+		summarizeBy: none
+		sourceColumn: Meaning
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Word = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Allowance","Money set aside for expected credit losses (MFRS 9)"},{"Stage 1","No clear rise in risk. Allowance covers the next 12 months"},{"Stage 2","Risk has clearly risen. Allowance covers the whole life of the loan"},{"Stage 3","Impaired: payments over 90 days late"},{"Charge","Cost in profit for raising the allowance"},{"Booked","The allowance at today's outlook, before any slider"},{"Worse case","The worse of three scenarios, as if it were certain"},{"Warning sign","Late payment, lower rating, limit almost used, or default chance up"}},
+				    Result = #table(type table [Term = text, Meaning = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

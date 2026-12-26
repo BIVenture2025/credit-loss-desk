@@ -1,0 +1,24 @@
+/// Weight of the worse scenario, percent. Set by a slider.
+table 'Worse Weight'
+	lineageTag: f9498470-07bf-503e-9169-c28763cdd6cb
+
+	column 'Worse Weight'
+		dataType: int64
+		formatString: 0
+		lineageTag: 09bfaa43-e1cc-5e58-ac09-d5f6f156b7b9
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Worse Weight' = calculated
+		mode: import
+		source = GENERATESERIES ( 0, 100, 5 )
+
+	annotation PBI_Id = dd34c728b94e576bbc91f69d57cf73be
+

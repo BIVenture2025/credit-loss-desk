@@ -1,0 +1,47 @@
+/// Why the allowance moved.
+table Cause
+	lineageTag: db5fbbbf-b50b-5294-8660-e360d1d9ba32
+
+	column Cause
+		dataType: string
+		lineageTag: 193cb92a-7a60-53ee-833d-ff574ad6a44a
+		summarizeBy: none
+		sourceColumn: Cause
+		sortByColumn: 'Cause Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cause Order'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0c9c6ab3-a8b6-5237-9933-14baea4243a7
+		summarizeBy: none
+		sourceColumn: Cause Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kind
+		dataType: string
+		isHidden
+		lineageTag: 95ccdb7e-2229-5e1e-97a9-5a66ef8a9232
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cause = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "H4sIAAAAAAAC/3WPuw7CMAxF93yF1dlDHzznjjwqgRBzIG6JmiZVHED8PWrVCBhYrOtzdCW7lHcmLIcJlVfkcaOtElVPVtsGU5yS2NMTjJOWMcPyJn1DYucepCA4OAbZEOSY/zEFFr/mIq8tziJLDppbBE+9fHVkAyc4j+5kqeuNGzkuIt0Oh4wFrXD5ocwgAzCFYGhsrKI7ex0CWXB1jWv82kRpHA+vZilOUbwBWywt2RUBAAA="}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Cause", type text}, {"Cause Order", Int64.Type}, {"Kind", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

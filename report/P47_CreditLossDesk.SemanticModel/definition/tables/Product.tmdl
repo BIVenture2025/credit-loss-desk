@@ -1,0 +1,134 @@
+/// The five kinds of loan and what the loss calculation assumes for each.
+table Product
+	lineageTag: 6be5c945-43f0-5924-b111-00f4fef85424
+
+	column Product
+		isKey
+		dataType: string
+		lineageTag: 2417c258-7461-5ac6-b93c-50a8f1ae1da9
+		summarizeBy: none
+		sourceColumn: Product
+		sortByColumn: 'Product Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3732885a-ca41-5471-bda5-db68b9a2455b
+		summarizeBy: none
+		sourceColumn: Product Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Group'
+		dataType: string
+		lineageTag: 544ae4c5-2ba5-5d7f-a5bf-2dd1ce0a296d
+		summarizeBy: none
+		sourceColumn: Customer Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Security
+		dataType: string
+		lineageTag: b0c70d19-3a4c-5aee-abc6-7d1fd3479fbe
+		summarizeBy: none
+		sourceColumn: Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unemployment Effect'
+		dataType: double
+		isHidden
+		formatString: 0.00
+		lineageTag: 87698839-072d-59d1-ae59-08e9ea307751
+		summarizeBy: none
+		sourceColumn: Unemployment Effect
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loss Floor'
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 9d0ba8a6-7968-5166-bec5-a23a545cfa65
+		summarizeBy: none
+		sourceColumn: Loss Floor
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unsecured Loss'
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 9ad70fb7-058b-5de9-a8bb-347dbe97ff14
+		summarizeBy: none
+		sourceColumn: Unsecured Loss
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Property Security'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f98e8284-05be-52cb-9c79-29665ee62401
+		summarizeBy: none
+		sourceColumn: Property Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Has Security'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1d1a1f77-34b1-5a56-b656-5c56f13cb3ee
+		summarizeBy: none
+		sourceColumn: Has Security
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Long Run Default Rate'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: 7d0b38de-286a-53c3-b01e-ff3fecb79b2a
+		summarizeBy: none
+		sourceColumn: Long Run Default Rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Selling Cost'
+		dataType: double
+		isHidden
+		formatString: 0%
+		lineageTag: 7d2ff8f1-b990-5c12-9fce-f7c77befda52
+		summarizeBy: none
+		sourceColumn: Selling Cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Years To Sell'
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: a092dd1a-bd34-59bb-826b-c1435ce4c579
+		summarizeBy: none
+		sourceColumn: Years To Sell
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "H4sIAAAAAAAC/02QzU7DMAzH732KPEA0pWk7uitjsMOAaQMkjlHrskppXDnJpL09cQvbDs6HP35/23vCNjZB7udbvFMLJNfRBxyAxAthHOURmkh9uMhPB8No8TKAC2LTdZAqd+i9eLaIlMKeM6EV7GTmCBQu4lq/Nf722aH7EYfoxBN0JtogDiZA0rK2T4E1+iC/wZAXHyjYm20xeg5ZNE7mkr9wQttehaRaFDodebIyZfCt1GqVL9lZSb1Q2bYnEGOk5mQ8SH1H+YJT31hgSDLmlJVUMySvi6ViSJ2OKtsDeXTGzq0Ud5A3dBOBFdkeEoELldaFXvGDLTu+bkQAGmZAKR95MrjbGavrueskWF2HqesJradZmEJwRnvmtTRp8X2Q1Q3210zJFROn/u8mL9S0qbmbXz2+xUwFAgAA"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Product", type text}, {"Product Order", Int64.Type}, {"Customer Group", type text}, {"Security", type text}, {"Unemployment Effect", type number}, {"Loss Floor", type number}, {"Unsecured Loss", type number}, {"Property Security", Int64.Type}, {"Has Security", Int64.Type}, {"Long Run Default Rate", type number}, {"Selling Cost", type number}, {"Years To Sell", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

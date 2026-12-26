@@ -1,0 +1,51 @@
+/// What the calculation assumes. Written from the settings file.
+table Assumption
+	lineageTag: d3923c17-91e8-5987-b88d-2617ef30297e
+
+	column Order
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 18901c2e-7917-595b-9da8-5be38aeda2c9
+		summarizeBy: none
+		sourceColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Assumption
+		dataType: string
+		lineageTag: 325f0483-fe50-5ff2-a040-842b14f43bbd
+		summarizeBy: none
+		sourceColumn: Assumption
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column Used
+		dataType: string
+		lineageTag: 61487e3b-fe45-5c49-9a66-7d058c3e3d9f
+		summarizeBy: none
+		sourceColumn: Used
+
+		annotation SummarizationSetBy = Automatic
+
+	column Basis
+		dataType: string
+		lineageTag: 3e34ff31-8294-5ac0-96ed-c5cb0d0b93a6
+		summarizeBy: none
+		sourceColumn: Basis
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Assumption = m
+		mode: import
+		source =
+				let
+				    Rows = {{1,"Loans","Made up","The lender is invented"},{2,"Unemployment rate","Real, monthly","DOSM, CC BY 4.0"},{3,"Scenario weights","15% better, 60% base, 25% worse","Our assumption"},{4,"Worse case","Unemployment +1.5 points, property -15%","Our assumption"},{5,"One point more unemployment","Defaults up 35% to 58%","Our assumption, by product"},{6,"Move to Stage 2","30 days late, rating down 3, or default chance x2.5","30 days: MFRS 9. Rest: ours"},{7,"Leave Stage 2","After 3 clean months","Our assumption"},{8,"Scenarios last","3 years, then the long-run rate","Our assumption"},{9,"Default model","Trained on November 2023 to October 2024","Tested on October 2025 loans"},{10,"After write-off","No later recoveries counted","Keeps the bridge simple"}},
+				    Result = #table(type table [Order = Int64.Type, Assumption = text, Used = text, Basis = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

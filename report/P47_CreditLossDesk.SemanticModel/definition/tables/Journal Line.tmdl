@@ -1,0 +1,52 @@
+/// The four lines of the month-end journal. Account numbers are examples.
+table 'Journal Line'
+	lineageTag: 728e085c-7cd1-5a4c-bde4-d361da134fe1
+
+	column Line
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ca5429af-3778-50a8-98d7-65bf95d46aba
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: 770d17c4-ef12-5a74-bd05-d8ede237de9e
+		summarizeBy: none
+		sourceColumn: Account
+		sortByColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column Text
+		dataType: string
+		lineageTag: 063e6160-054a-53fa-8226-a7cf454054d1
+		summarizeBy: none
+		sourceColumn: Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		isHidden
+		lineageTag: f86f622c-3469-5b44-90ff-724c67b58ded
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Journal Line' = m
+		mode: import
+		source =
+				let
+				    Rows = {{1,"6100 Impairment charge","Charge to profit","Charge"},{2,"1290 Loss allowance, raised","Raise the allowance","Allowance raised"},{3,"1290 Loss allowance, used","Cover loans written off","Allowance used"},{4,"1200 Loans","Remove loans written off","Loans"}},
+				    Result = #table(type table [Line = Int64.Type, Account = text, Text = text, Role = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,76 @@
+relationship 4d997210-f0cf-5f9f-8762-b530a75a2f7b
+	fromColumn: 'Loan Month'.'Month End'
+	toColumn: Month.'Month End'
+
+relationship df578d93-4d11-50c4-91db-5e52ad637cd3
+	fromColumn: 'Loan Month'.Loan
+	toColumn: Loan.Loan
+
+relationship 67f8f2ba-ad8e-576c-8ff7-cd58d1d3405f
+	fromColumn: 'Loan Month'.Product
+	toColumn: Product.Product
+
+relationship 5c78c4e7-f9e6-541e-97d7-ba026ebb969e
+	fromColumn: 'Loan Month'.Stage
+	toColumn: Stage.'Stage Number'
+
+relationship 2f303046-d0f9-5624-92e9-9f88a56421a5
+	fromColumn: 'Loan Month'.'Late Step'
+	toColumn: Late.'Late Step'
+
+relationship fdf71521-ba6b-523e-ab87-07a6d528b17e
+	fromColumn: Movement.'Month End'
+	toColumn: Month.'Month End'
+
+relationship 773f38ea-f194-5adf-b565-713690f1af5e
+	fromColumn: Movement.Loan
+	toColumn: Loan.Loan
+
+relationship db39799d-dda5-5136-92e3-a0e016ca6996
+	fromColumn: Movement.Product
+	toColumn: Product.Product
+
+relationship 02add956-1696-51c6-9a29-bc629434b931
+	fromColumn: Movement.'Cause Order'
+	toColumn: Cause.'Cause Order'
+
+relationship 858bde8c-e9b3-5bde-b3e9-6084a6f570ef
+	fromColumn: 'Loan Year'.Loan
+	toColumn: Loan.Loan
+
+relationship f008816a-8f38-5e6b-bb0c-60713b443ed9
+	fromColumn: 'Loan Year'.Product
+	toColumn: Product.Product
+
+relationship 38627e5e-5b51-58c6-80cd-8168c2dc1082
+	fromColumn: 'Model Test'.Loan
+	toColumn: Loan.Loan
+
+relationship 14aa1712-790f-5368-a1b1-25cca572c2e9
+	fromColumn: 'Model Test'.Product
+	toColumn: Product.Product
+
+relationship b20a74be-001d-5295-b960-d1d4458a91b2
+	fromColumn: 'Settled Loan'.'Month End'
+	toColumn: Month.'Month End'
+
+relationship 47bf895e-165b-5d34-9530-7032277e2283
+	fromColumn: 'Settled Loan'.Loan
+	toColumn: Loan.Loan
+
+relationship 2d7da2a8-99d6-5df7-a1ea-b3d588f6f6b2
+	fromColumn: 'Settled Loan'.Product
+	toColumn: Product.Product
+
+relationship 60419cbe-db4a-52dd-9ff6-8efe513ce4db
+	fromColumn: 'Loan Month'.'Reason Order'
+	toColumn: Reason.'Reason Order'
+
+relationship 1ff5db07-c715-53f7-9599-0c5bdd3b8b0b
+	fromColumn: 'Watch Loan'.Loan
+	toColumn: Loan.Loan
+
+relationship 7b5b5708-2e68-537b-88ff-8201d200b08d
+	fromColumn: 'Watch Loan'.Product
+	toColumn: Product.Product
+

@@ -1,0 +1,60 @@
+/// A balance at one month end, whatever months are selected. @param amountExpr the amount. @param monthIndex the month to read.
+function 'Local.AtMonth' =
+		( amountExpr : SCALAR EXPR, monthIndex : INT64 ) =>
+			CALCULATE ( amountExpr, REMOVEFILTERS ( 'Month' ), 'Month'[Month Index] = monthIndex )
+	lineageTag: 6ba612b8-fac5-5f01-aa41-0e3fc6478248
+
+/// Movement of the allowance between two month ends for one kind of cause. @param causeKind Charge or Written off. @param afterIndex month end the period starts after. @param toIndex month end it runs to.
+function 'Local.Moved' =
+		( causeKind : STRING, afterIndex : INT64, toIndex : INT64 ) =>
+			CALCULATE (
+			    SUM ( Movement[Amount] ),
+			    REMOVEFILTERS ( 'Month' ),
+			    'Month'[Month Index] > afterIndex,
+			    'Month'[Month Index] <= toIndex,
+			    KEEPFILTERS ( 'Cause'[Kind] = causeKind )
+			)
+	lineageTag: bfae8b49-2210-502b-b15d-c1f6821e78cb
+
+/// The part of an amount that sits in one stage, against a whole. Zero, not blank, when the whole exists and the stage is empty. @param partExpr amount read in the stage. @param wholeExpr amount to divide by. @param stageName Stage 1, Stage 2 or Stage 3.
+function 'Local.StageShare' =
+		( partExpr : SCALAR EXPR, wholeExpr : SCALAR EXPR, stageName : STRING ) =>
+			IF ( NOT ISBLANK ( wholeExpr ), DIVIDE ( CALCULATE ( partExpr, KEEPFILTERS ( 'Stage'[Stage] = stageName ) ), wholeExpr ) + 0 )
+	lineageTag: 6a2f7f76-679c-5e63-9aff-6bb6b7aa64fd
+
+/// A share as text with words after it. @param partValue part. @param wholeValue whole. @param pattern number format. @param tailText words that follow.
+function 'Local.ShareText' =
+		( partValue : DOUBLE, wholeValue : DOUBLE, pattern : STRING, tailText : STRING ) =>
+			FORMAT ( DIVIDE ( partValue, wholeValue ), pattern ) & tailText
+	lineageTag: 0261abce-8ab7-5aba-94ea-4a1b4a8bb160
+
+/// Change of a share in percentage points since last December. @param nowShare share now. @param thenShare share last December.
+function 'Local.PointsText' =
+		( nowShare : DOUBLE, thenShare : DOUBLE ) =>
+			FORMAT ( ( nowShare - thenShare ) * 100, "+0.00;-0.00;0.00" ) & " points since " & [Text Year Start]
+	lineageTag: 3e6a58c1-5d7a-5ca1-b956-780dc266bf33
+
+/// The allowance with one rise in unemployment. @param stepRise points added.
+function 'Local.AtRise' =
+		( stepRise : DOUBLE ) =>
+			CALCULATE ( [Stressed Allowance], 'Unemployment Rise'[Unemployment Rise] = stepRise )
+	lineageTag: 28e7ba67-6c6c-5922-ac7d-0ba2d404bbeb
+
+/// One value from the settings table. @param settingName the name as stored.
+function 'Local.Setting' =
+		( settingName : STRING ) =>
+			LOOKUPVALUE ( Setting[Value], Setting[Setting], settingName )
+	lineageTag: 4a7dc695-dcc8-5c96-a9c4-1c850f9086b8
+
+/// Ringgit as text: in millions, or in thousands below one million. @param amount ringgit.
+function 'Local.Millions' =
+		( amount : DOUBLE ) =>
+			IF ( ABS ( amount ) >= 1000000, FORMAT ( amount, """RM ""#,0,,.0""M""" ), FORMAT ( amount + 0, """RM ""#,0,""K""" ) )
+	lineageTag: a19af633-f015-5db3-9b97-f4d951f31508
+
+/// A stress figure with every slider at rest. @param amountExpr the figure.
+function 'Local.NoSliders' =
+		( amountExpr : SCALAR EXPR ) =>
+			CALCULATE ( amountExpr, REMOVEFILTERS ( 'Unemployment Rise' ), REMOVEFILTERS ( 'Property Fall' ), REMOVEFILTERS ( 'Worse Weight' ) )
+	lineageTag: 8da4d5bf-a6ac-5425-a2df-4e540390e541
+

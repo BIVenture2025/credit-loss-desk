@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "P47_CreditLossDesk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "01bd136a-1d28-5f75-886d-0eb8dd666048"
+  }
+}

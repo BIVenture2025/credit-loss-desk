@@ -1,0 +1,35 @@
+/// Why a loan is in Stage 2 or 3: the first reason that applies.
+table Reason
+	lineageTag: fca1e439-cdd2-57ac-a1d5-e5a3338c2cc6
+
+	column Reason
+		dataType: string
+		lineageTag: 9859702f-d5f3-5025-be15-28aaa0f364e4
+		summarizeBy: none
+		sourceColumn: Reason
+		sortByColumn: 'Reason Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Reason Order'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aac1dfb0-f70d-5b4a-98d6-475e396c180c
+		summarizeBy: none
+		sourceColumn: Reason Order
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Reason = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Not in Stage 2 or 3",0},{"Over 90 days late",1},{"Over 30 days late",2},{"Rating fell 3 grades",3},{"Default chance up 2.5 times",4},{"Waiting for 3 clean months",5}},
+				    Result = #table(type table [Reason = text, #"Reason Order" = Int64.Type], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,36 @@
+/// Assumptions and test results the report reads.
+table Setting
+	lineageTag: e73a8c83-437e-5348-ab23-1d2bb5857eef
+
+	column Setting
+		isKey
+		dataType: string
+		lineageTag: 1fbb2355-1a88-55e1-9cd9-5a4ad7d09976
+		summarizeBy: none
+		sourceColumn: Setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		formatString: 0.00
+		lineageTag: f83600b0-e4af-58dd-aac7-0e2914a7aa15
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Setting = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "H4sIAAAAAAAC/5WSS6vbMBCF9/oVg6E7YRLn+pqs2y4KXd3Qli7H9tgS1cNI47j+9x07SZ9woRuDrG8O55zRhZhtGPVndDOp4lMgP7m4egoMHHtcNbwp9Kk8/HVnA7Ah4IQ2yDz4GNjkO1w1tbowjgQVLIZuaE8Dzo6hMxg6Apvlr3w8hhXYeso7lRkT66qsVfFQiMGtNxnL2xi6HGGeoBVvU7SBc6GPYvArYbqLdBQw2ZjBYWZ9UheDiSAOMIc5Uw/OetHqEy4BWhpi+mlPH8onVbz/PlHHOzjscwiJrtFdt6jOBtL3wIWuBH/B8G27yZ0o6V+luIhBkEPZnJvTP5hDpvQbUz2dX2PkEBeg0G/wc101r8PGjuZBN+dTrb4gd0bMZ4YhRX9r/1bE1olgZ/UWnYPBpj+YfUMLpj1StqOoV+ojppEEa2NKcSEpPpu4BF2rlyiD2MYr7btok+1HEnUp4IOf0Kat1s3j1utOPFKsmclreEcd+VaSVIeq3l/UcdvJ4zn85+xzeVQ/AO/RFHjlAgAA"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Setting", type text}, {"Value", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

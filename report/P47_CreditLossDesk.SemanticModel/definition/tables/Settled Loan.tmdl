@@ -1,0 +1,76 @@
+/// Impaired loans that were closed: the loss expected and the amount written off.
+table 'Settled Loan'
+	lineageTag: 5cc02a4a-80ce-58de-8bff-29cf8affec6c
+
+	column 'Month End'
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: e1348c12-df1d-5ed0-baa2-562c7cc7f243
+		summarizeBy: none
+		sourceColumn: Month End
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loan
+		dataType: string
+		isHidden
+		lineageTag: deb27828-4ca4-5723-baac-7f0ec482a4ce
+		summarizeBy: none
+		sourceColumn: Loan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		isHidden
+		lineageTag: d0390701-0c2a-5f1c-9d84-d6bad9fea5b7
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Balance
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 460a4222-52ef-53c3-9cc6-7591d216022b
+		summarizeBy: none
+		sourceColumn: Balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Written Off'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: c82500c2-a0a4-55ad-b6f8-2c12c6104915
+		summarizeBy: none
+		sourceColumn: Written Off
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Expected Loss'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: 980f72ee-5411-53fc-945f-86efcf9a2b40
+		summarizeBy: none
+		sourceColumn: Expected Loss
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Settled Loan' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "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"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month End", type date}, {"Loan", type text}, {"Product", type text}, {"Balance", type number}, {"Written Off", type number}, {"Expected Loss", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

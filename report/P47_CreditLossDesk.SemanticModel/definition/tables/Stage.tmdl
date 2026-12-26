@@ -1,0 +1,43 @@
+/// The three stages of MFRS 9.
+table Stage
+	lineageTag: 0fa06e3e-9fe5-5e1c-8c28-cb003a75602a
+
+	column Stage
+		dataType: string
+		lineageTag: 776ea921-ab09-58b5-8a51-cf141888185e
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: 'Stage Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stage Number'
+		isKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cded1c2b-7111-51bf-bbd1-cc11b58b48c0
+		summarizeBy: none
+		sourceColumn: Stage Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Meaning
+		dataType: string
+		lineageTag: a47916e9-2ef0-5aa1-8b4b-51fffc782e35
+		summarizeBy: none
+		sourceColumn: Meaning
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Stage = m
+		mode: import
+		source =
+				let
+				    Rows = {{"Stage 1",1,"No clear rise in risk"},{"Stage 2",2,"Risk has clearly risen"},{"Stage 3",3,"Impaired, over 90 days late"}},
+				    Result = #table(type table [Stage = text, #"Stage Number" = Int64.Type, Meaning = text], Rows)
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

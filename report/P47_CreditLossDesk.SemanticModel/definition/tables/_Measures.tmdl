@@ -1,0 +1,878 @@
+/// All measures, in folders.
+table _Measures
+	lineageTag: baa52303-87bf-58b9-85e1-e9f0cb6ce59b
+
+	/// Number of the last month end in the selection.
+	measure 'Latest Index' = MAX ( 'Month'[Month Index] )
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 338a7701-39d3-5781-bb5a-0bdf99d8186a
+
+	/// Number of the last December before the selected month: the start of the year.
+	measure 'Year Start Index' =
+			VAR LastYear = MAX ( 'Month'[Year] ) - 1
+			VAR Result = CALCULATE ( MAX ( 'Month'[Month Index] ), REMOVEFILTERS ( 'Month' ), 'Month'[Year] = LastYear )
+			RETURN
+				Result
+		formatString: #,0
+		displayFolder: Time
+		lineageTag: 2972a9ce-bb9e-5f53-aa70-bce8edf34270
+
+	/// Loans outstanding at the last month end selected, in ringgit.
+	measure Loans = Local.AtMonth ( SUM ( 'Loan Month'[Balance] ), [Latest Index] )
+		formatString: """RM ""#,0"
+		displayFolder: Book
+		lineageTag: 46d06cb6-dbe7-5907-b608-3bd4c70c07ee
+
+	/// Loans outstanding last December, in ringgit.
+	measure 'Loans At Year Start' = Local.AtMonth ( SUM ( 'Loan Month'[Balance] ), [Year Start Index] )
+		formatString: """RM ""#,0"
+		displayFolder: Book
+		lineageTag: 8fd063a7-a5f1-54a1-9894-cf11175336e5
+
+	/// Number of loans at the last month end selected.
+	measure 'Loan Count' = Local.AtMonth ( COUNTROWS ( 'Loan Month' ), [Latest Index] )
+		formatString: #,0
+		displayFolder: Book
+		lineageTag: bf7aceb7-2f83-519e-be7f-43a5ee4900ca
+
+	/// Allowance for credit losses at the last month end selected, in ringgit. A balance: months are never added together.
+	measure Allowance = Local.AtMonth ( SUM ( 'Loan Month'[Allowance] ), [Latest Index] )
+		formatString: """RM ""#,0"
+		displayFolder: Allowance
+		lineageTag: acf1722a-e99a-5709-8e92-fe2fbac08ee1
+
+	/// Allowance last December, in ringgit.
+	measure 'Allowance At Year Start' = Local.AtMonth ( SUM ( 'Loan Month'[Allowance] ), [Year Start Index] )
+		formatString: """RM ""#,0"
+		displayFolder: Allowance
+		lineageTag: 0dbaff56-3e12-57ef-8a3d-deebf1512cd0
+
+	/// Change in the allowance since last December, in ringgit.
+	measure 'Allowance Change' = [Allowance] - [Allowance At Year Start]
+		formatString: """+RM ""#,0;""-RM ""#,0;""RM 0"""
+		displayFolder: Allowance
+		lineageTag: 6bd371ef-0c35-5f0f-bd31-c00035a7bd1e
+
+	/// Change in the allowance since last December, as a share.
+	measure 'Allowance Change Share' = DIVIDE ( [Allowance Change], [Allowance At Year Start] )
+		formatString: +0%;-0%;0%
+		displayFolder: Allowance
+		lineageTag: 1ab60779-4a9b-5cb8-8216-b82100be70f2
+
+	/// Allowance as a share of loans outstanding.
+	measure 'Allowance Share Of Loans' = DIVIDE ( [Allowance], [Loans] )
+		formatString: 0.00%
+		displayFolder: Allowance
+		lineageTag: db085409-c9fe-5ac7-9581-db2cb69440a7
+
+	/// Loans in Stage 3: payments over 90 days late, in ringgit.
+	measure 'Impaired Loans' = CALCULATE ( [Loans], KEEPFILTERS ( 'Stage'[Stage] = "Stage 3" ) )
+		formatString: """RM ""#,0"
+		displayFolder: Book
+		lineageTag: 58b5e3e3-27bc-510c-a739-dd9da8804197
+
+	/// Impaired loans as a share of all loans (the gross impaired loans ratio).
+	measure 'Impaired Share' = Local.StageShare ( [Loans], [Loans], "Stage 3" )
+		formatString: 0.00%
+		displayFolder: Book
+		lineageTag: dd7ef5e3-19fa-554b-97c6-8537d4ce7724
+
+	/// The impaired share last December.
+	measure 'Impaired Share At Year Start' = Local.StageShare ( [Loans At Year Start], [Loans At Year Start], "Stage 3" )
+		formatString: 0.00%
+		displayFolder: Book
+		lineageTag: fa57bcfe-bd02-5fe4-ba28-42098139b5b6
+
+	/// Loans whose risk has clearly risen, in ringgit.
+	measure 'Stage 2 Loans' = CALCULATE ( [Loans], KEEPFILTERS ( 'Stage'[Stage] = "Stage 2" ) )
+		formatString: """RM ""#,0"
+		displayFolder: Book
+		lineageTag: 34759c24-729f-5f54-ba37-ee8010a95bb1
+
+	/// Stage 2 loans as a share of all loans.
+	measure 'Stage 2 Share' = Local.StageShare ( [Loans], [Loans], "Stage 2" )
+		formatString: 0.0%
+		displayFolder: Book
+		lineageTag: dde28114-4416-58de-849b-857d87c489fc
+
+	/// The product whose allowance grew most this year.
+	measure 'Top Product' =
+			VAR Ranked = CALCULATETABLE ( TOPN ( 1, VALUES ( 'Product'[Product] ), [Allowance Change], DESC ), REMOVEFILTERS ( 'Month' ), ALLSELECTED ( 'Product' ) )
+			RETURN
+				MAXX ( Ranked, 'Product'[Product] )
+		displayFolder: Allowance
+		lineageTag: 4d812851-0715-59fc-b9bf-e1e0b843c05c
+
+	/// Allowance of the product that grew most, in ringgit.
+	measure 'Allowance Top Product' =
+			VAR TopName = [Top Product]
+			RETURN
+				CALCULATE ( [Allowance], KEEPFILTERS ( 'Product'[Product] = TopName ) )
+		formatString: """RM ""#,0"
+		displayFolder: Allowance
+		lineageTag: abf5942c-dc5f-5d88-ad19-e552b17dda17
+
+	/// Allowance of all other products, in ringgit.
+	measure 'Allowance Other Products' = [Allowance] - [Allowance Top Product]
+		formatString: """RM ""#,0"
+		displayFolder: Allowance
+		lineageTag: 440f6f58-0177-542f-a3b6-778e482aaa37
+
+	/// Share of this year's rise that comes from the product that grew most. Above 100% when the others fell.
+	measure 'Top Product Share Of Change' =
+			VAR TopName = [Top Product]
+			RETURN
+				DIVIDE ( CALCULATE ( [Allowance Change], KEEPFILTERS ( 'Product'[Product] = TopName ) ), [Allowance Change] )
+		formatString: 0%
+		displayFolder: Allowance
+		lineageTag: b6f6f2fe-4460-5dec-b351-0dca80871b3c
+
+	/// Points added to unemployment by the slider; 0 when it is not used.
+	measure 'Rise Chosen' = SELECTEDVALUE ( 'Unemployment Rise'[Unemployment Rise], 0 )
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Stress inputs
+		lineageTag: 5b2df365-81b0-51de-acee-9c7b6e74f236
+
+	/// Fall in property prices set by the slider; 0 when it is not used.
+	measure 'Fall Chosen' = DIVIDE ( SELECTEDVALUE ( 'Property Fall'[Property Fall], 0 ), 100 )
+		formatString: 0%
+		displayFolder: Stress inputs
+		lineageTag: f870237b-a105-55bc-990d-382d609c4205
+
+	/// Weight of the worse scenario in the booked allowance.
+	measure 'Worse Weight Booked' = CALCULATE ( SUM ( Scenario[Weight] ), REMOVEFILTERS ( Scenario ), Scenario[Scenario] = "Worse" )
+		formatString: 0%
+		displayFolder: Stress inputs
+		lineageTag: d078312f-85cf-5ac4-887d-25284a399e50
+
+	/// Weight of the worse scenario set by the slider; the booked weight when it is not used.
+	measure 'Worse Weight Chosen' = COALESCE ( DIVIDE ( SELECTEDVALUE ( 'Worse Weight'[Worse Weight] ), 100 ), [Worse Weight Booked] )
+		formatString: 0%
+		displayFolder: Stress inputs
+		lineageTag: 27e4f80b-80a0-5840-b28b-a2328cb0c60f
+
+	/// Weight of one scenario. The better and base scenarios share what the worse one leaves.
+	measure 'Case Weight' =
+			VAR WorseWeight = [Worse Weight Chosen]
+			VAR OwnWeight = SUM ( Scenario[Weight] )
+			RETURN
+				IF ( SELECTEDVALUE ( Scenario[Scenario] ) = "Worse", WorseWeight, OwnWeight * DIVIDE ( 1 - WorseWeight, 1 - [Worse Weight Booked] ) )
+		formatString: 0%
+		displayFolder: Stress inputs
+		lineageTag: df4f8198-fddf-5333-8404-82227db4ebe6
+
+	/// Unemployment rate in one scenario, in percent, with the slider added.
+	measure 'Case Unemployment' = Local.Setting ( "Unemployment today, %" ) + SUM ( Scenario[Unemployment Change] ) + [Rise Chosen]
+		formatString: 0.0
+		displayFolder: Stress inputs
+		lineageTag: 540973cd-ca39-5848-be5c-b3ec7d66a19d
+
+	/// Change in property prices in one scenario, with the slider added.
+	measure 'Case Property Price' = SUM ( Scenario[Property Price Change] ) - [Fall Chosen]
+		formatString: +0%;-0%;0%
+		displayFolder: Stress inputs
+		lineageTag: daffbd8d-4970-5291-a44a-44b5de15c634
+
+	/// How many times the default rate rises for one product in one scenario.
+	measure 'Risk Factor' =
+			VAR Effect = SELECTEDVALUE ( 'Product'[Unemployment Effect] )
+			VAR Gap = [Case Unemployment] - Local.Setting ( "Unemployment in the training months, %" )
+			RETURN
+				EXP ( Effect * Gap )
+		formatString: 0.00
+		displayFolder: Stress parts
+		lineageTag: 47f9796f-e82a-5320-ac13-1af052c1b188
+
+	/// The risk factor over all scenarios, weighted. Stage 2 is decided on it.
+	measure 'Mean Risk Factor' = SUMX ( ALL ( Scenario ), [Case Weight] * [Risk Factor] )
+		formatString: 0.00
+		displayFolder: Stress parts
+		lineageTag: d4fbc7d1-4f54-5ac6-8eca-f0e39c61d00e
+
+	/// Expected loss of one product in one scenario, loan by loan and year by year. Loans in Stage 1 count one year, loans in Stage 2 their whole life.
+	measure 'Case Loss Of Product' =
+			VAR Factor = [Risk Factor]
+			VAR MeanFactor = [Mean Risk Factor]
+			VAR PriceFactor = 1 + SELECTEDVALUE ( 'Product'[Property Security] ) * [Case Property Price]
+			VAR LossFloor = SELECTEDVALUE ( 'Product'[Loss Floor] )
+			VAR LossUnsecured = SELECTEDVALUE ( 'Product'[Unsecured Loss] )
+			VAR HasSecurity = SELECTEDVALUE ( 'Product'[Has Security] ) = 1
+			VAR Result =
+				SUMX (
+					FILTER ( 'Loan Year', 'Loan Year'[Year Ahead] = 1 || MeanFactor >= 'Loan Year'[Stage 2 Trigger] ),
+					VAR DefaultChance =
+						IF (
+							'Loan Year'[Impaired] = 1,
+							1,
+							EXP ( - Factor * 'Loan Year'[Shock Start] - 'Loan Year'[Long Run Start] ) - EXP ( - Factor * 'Loan Year'[Shock End] - 'Loan Year'[Long Run End] )
+						)
+					VAR LossShare = IF ( HasSecurity, MAX ( LossFloor, 1 - 'Loan Year'[Security Cover] * PriceFactor ), LossUnsecured )
+					RETURN
+						'Loan Year'[Discounted Balance] * DefaultChance * LossShare
+				)
+			RETURN
+				Result
+		formatString: """RM ""#,0"
+		displayFolder: Stress parts
+		lineageTag: 026e226c-ecfe-55e5-bbe1-d9ddf25a3e9b
+
+	/// Allowance if one scenario were certain, in ringgit. October 2026 loans.
+	measure 'Case Allowance' = SUMX ( VALUES ( 'Product'[Product] ), [Case Loss Of Product] )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: a614c955-3805-57e2-a91d-08cedb0b4eb5
+
+	/// Allowance of one scenario; on the total line the weighted allowance, in ringgit.
+	measure 'Case Allowance Shown' = IF ( HASONEVALUE ( Scenario[Scenario] ), [Case Allowance], [Stressed Allowance] )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: 8339c34a-fc68-54b0-93f5-50a51ee06bd2
+
+	/// Unemployment rate of one scenario, in percent; empty on the total line.
+	measure 'Case Unemployment Shown' = IF ( HASONEVALUE ( Scenario[Scenario] ), [Case Unemployment] )
+		formatString: 0.0
+		displayFolder: Stress
+		lineageTag: dfd113d4-cf0d-5245-b450-9bf343eae99c
+
+	/// Change in property prices of one scenario; empty on the total line.
+	measure 'Case Price Shown' = IF ( HASONEVALUE ( Scenario[Scenario] ), [Case Property Price] )
+		formatString: +0%;-0%;0%
+		displayFolder: Stress
+		lineageTag: d7a29671-29e9-572c-83ce-49bc2547dfc7
+
+	/// Weight of one scenario; 100% on the total line.
+	measure 'Case Weight Shown' = SUMX ( Scenario, [Case Weight] )
+		formatString: 0%
+		displayFolder: Stress
+		lineageTag: adb21cbc-2cb0-5ba1-b337-1d16f39683b5
+
+	/// Allowance with the sliders applied, weighted over the three scenarios, in ringgit. Equals the booked allowance when no slider is used.
+	measure 'Stressed Allowance' = SUMX ( Scenario, [Case Weight] * [Case Allowance] )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: 120b0295-9487-5baf-b0db-71d9270164b3
+
+	/// Allowance at today's outlook, recalculated from the loans, in ringgit.
+	measure 'Booked Allowance' = Local.NoSliders ( [Stressed Allowance] )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: ca18d061-f48a-58f2-bd17-70cdfcb528fa
+
+	/// Extra allowance needed under the sliders, in ringgit.
+	measure 'Extra Allowance' = [Stressed Allowance] - [Booked Allowance]
+		formatString: """+RM ""#,0;""-RM ""#,0;""RM 0"""
+		displayFolder: Stress
+		lineageTag: afdf576f-9965-5ddd-aec1-d2ba8cb8caf8
+
+	/// Extra allowance as a share of the booked allowance.
+	measure 'Extra Allowance Share' = DIVIDE ( [Extra Allowance], [Booked Allowance] )
+		formatString: +0%;-0%;0%
+		displayFolder: Stress
+		lineageTag: 929b81a5-652d-50f9-a742-b34d35024461
+
+	/// Allowance if the worse scenario were certain, in ringgit.
+	measure 'Worse Case Allowance' = CALCULATE ( [Case Allowance], REMOVEFILTERS ( Scenario ), Scenario[Scenario] = "Worse", REMOVEFILTERS ( 'Unemployment Rise' ), REMOVEFILTERS ( 'Property Fall' ), 'Worse Weight'[Worse Weight] = 100 )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: 7cebc9f2-66bb-5546-bdc9-556d7453fbda
+
+	/// What the booked allowance lacks if the worse scenario happens, in ringgit.
+	measure 'Worse Case Shortfall' = [Worse Case Allowance] - [Booked Allowance]
+		formatString: """+RM ""#,0;""-RM ""#,0;""RM 0"""
+		displayFolder: Stress
+		lineageTag: 8a013ee2-53a0-5814-8712-f0a98c0bd4c8
+
+	/// The allowance for each rise in unemployment on the curve, with the other sliders applied.
+	measure 'Allowance At Rise' = Local.AtRise ( SELECTEDVALUE ( 'Rise Step'[Rise Step] ) )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: abeb0bb2-cd44-5139-b5cc-a7dbb7755505
+
+	/// The same curve with property prices and weights as booked.
+	measure 'Allowance At Rise Today' = CALCULATE ( Local.AtRise ( SELECTEDVALUE ( 'Rise Step'[Rise Step] ) ), REMOVEFILTERS ( 'Property Fall' ), REMOVEFILTERS ( 'Worse Weight' ) )
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: 261c0b46-4ad9-5c9e-95a8-b00a31855e18
+
+	/// Loans that would move from Stage 1 to Stage 2 under the sliders.
+	measure 'Loans Moving To Stage 2' =
+			SUMX (
+				VALUES ( 'Product'[Product] ),
+					VAR BookedFactor = Local.NoSliders ( [Mean Risk Factor] )
+					VAR NewFactor = [Mean Risk Factor]
+					RETURN
+						CALCULATE ( COUNTROWS ( 'Loan Year' ), 'Loan Year'[Year Ahead] = 1, 'Loan Year'[Impaired] = 0, 'Loan Year'[Stage 2 Trigger] > BookedFactor, 'Loan Year'[Stage 2 Trigger] <= NewFactor )
+			) + 0
+		formatString: #,0
+		displayFolder: Stress
+		lineageTag: 17ad3261-3fe1-587c-8539-63adb3ab4d90
+
+	/// Balance of the loans that would move to Stage 2, in ringgit.
+	measure 'Balance Moving To Stage 2' =
+			SUMX (
+				VALUES ( 'Product'[Product] ),
+					VAR BookedFactor = Local.NoSliders ( [Mean Risk Factor] )
+					VAR NewFactor = [Mean Risk Factor]
+					RETURN
+						CALCULATE ( SUM ( 'Loan Year'[Balance Today] ), 'Loan Year'[Year Ahead] = 1, 'Loan Year'[Impaired] = 0, 'Loan Year'[Stage 2 Trigger] > BookedFactor, 'Loan Year'[Stage 2 Trigger] <= NewFactor )
+			) + 0
+		formatString: """RM ""#,0"
+		displayFolder: Stress
+		lineageTag: ffcd5642-c396-5602-8d81-2969f2db94f3
+
+	/// The last month end as text.
+	measure 'Text Month' = FORMAT ( MAX ( 'Month'[Month End] ), "mmmm yyyy" )
+		displayFolder: Words
+		lineageTag: a1e4d433-5fae-547f-ad24-b5f05a529934
+
+	/// The start of the year as text.
+	measure 'Text Year Start' = "December " & ( MAX ( 'Month'[Year] ) - 1 )
+		displayFolder: Words
+		lineageTag: a66881e9-3fac-5644-b3cd-ac57e47d8073
+
+	/// Source and date line.
+	measure Footer = "Loans are made up for " & "Seri Lembayung Credit, an invented lender. Unemployment: Department of Statistics Malaysia, CC BY 4.0. Data to " & [Text Month]
+		displayFolder: Words
+		lineageTag: 80e0b6db-5c47-5f60-98d1-97de4bd0494d
+
+	/// Change in loans since December.
+	measure 'Ref Loans' = FORMAT ( DIVIDE ( [Loans] - [Loans At Year Start], [Loans At Year Start] ), "+0.0%;-0.0%;0.0%" ) & " since " & [Text Year Start]
+		displayFolder: Card notes
+		lineageTag: 794cc077-689d-555c-9081-c8787ea0539d
+
+	/// Change in the allowance since December.
+	measure 'Ref Allowance' = FORMAT ( [Allowance Change Share], "+0%;-0%;0%" ) & " since " & [Text Year Start]
+		displayFolder: Card notes
+		lineageTag: 8721a0f5-475f-5b18-aa4c-fd6e0e9852d2
+
+	/// Impaired share in December.
+	measure 'Ref Impaired' = Local.PointsText ( [Impaired Share], [Impaired Share At Year Start] )
+		displayFolder: Card notes
+		lineageTag: bed9dfb9-626c-56a9-8c4e-be97459042f2
+
+	/// Gap between the worse case and the booked allowance.
+	measure 'Ref Worse' = Local.Millions ( [Worse Case Shortfall] ) & " more than booked"
+		displayFolder: Card notes
+		lineageTag: d4bb0732-d13b-5e98-9a96-38d865cbaf19
+
+	/// Red when the allowance rose, green when it fell.
+	measure 'Colour Allowance Change' = IF ( [Allowance Change] > 0, [Colour Bad], [Colour Good] )
+		displayFolder: Status
+		lineageTag: 7a9dfcbe-117a-57c9-8217-130ab5bc1a76
+
+	/// Red when the impaired share rose since December.
+	measure 'Colour Impaired Change' = IF ( [Impaired Share] > [Impaired Share At Year Start], [Colour Bad], [Colour Good] )
+		displayFolder: Status
+		lineageTag: bbda94a7-09a2-5bb1-a952-248e617999eb
+
+	/// The product that grew most stands out.
+	measure 'Colour Top Product' = IF ( SELECTEDVALUE ( 'Product'[Product] ) = [Top Product], [Colour Accent], [Colour Bar] )
+		displayFolder: Status
+		lineageTag: f02394fa-e545-5099-b7ff-a620c7664929
+
+	/// Headline of the Overview page.
+	measure 'Headline Overview' =
+			VAR ShareOfRise = [Top Product Share Of Change]
+			VAR Direction = IF ( [Allowance Change] >= 0, "up ", "down " )
+			VAR FirstPart = "The allowance is " & Direction & FORMAT ( ABS ( [Allowance Change Share] ), "0%" ) & " this year to " & Local.Millions ( [Allowance] )
+			VAR SecondPart = IF ( [Allowance Change] > 0 && COUNTROWS ( ALLSELECTED ( 'Product'[Product] ) ) > 1, ". " & [Top Product] & IF ( ShareOfRise >= 1, " explains all of the rise", " explains " & FORMAT ( ShareOfRise, "0%" ) & " of the rise" ) )
+			RETURN
+				IF ( ISBLANK ( [Allowance] ), "No loans in this selection", FirstPart & SecondPart )
+		displayFolder: Headlines
+		lineageTag: fe80a6dc-3dc3-5626-a1b4-757c78d16dc5
+
+	/// Title of the trend chart; names the product that grew most.
+	measure 'Title Trend' = "Allowance: " & [Top Product] & " against all other loans"
+		displayFolder: Titles
+		lineageTag: d32ad136-e3b8-5f95-9111-6959b4891bc0
+
+	/// Unit and period of the trend chart.
+	measure 'Sub Trend' = "Month end, RM million, to " & [Text Month]
+		displayFolder: Titles
+		lineageTag: ef6cc7ad-774c-5b7a-b643-0c8eb0f62b4f
+
+	/// Period and unit of the change charts.
+	measure 'Sub Since' = "Since " & [Text Year Start] & ", RM thousand"
+		displayFolder: Titles
+		lineageTag: 3bde7d43-4527-53f4-883d-ea663702eb00
+
+	/// Headline of the Stress test page; follows the sliders.
+	measure 'Headline Stress' =
+			VAR Moved = [Rise Chosen] <> 0 || [Fall Chosen] <> 0 || [Worse Weight Chosen] <> [Worse Weight Booked]
+			VAR RisePart = IF ( [Rise Chosen] <> 0, "unemployment up " & FORMAT ( [Rise Chosen], "0.0#" ) & " points" )
+			VAR FallPart = IF ( [Fall Chosen] <> 0, "property prices down " & FORMAT ( [Fall Chosen], "0%" ) )
+			VAR WeightPart = IF ( [Worse Weight Chosen] <> [Worse Weight Booked], "the worse case at " & FORMAT ( [Worse Weight Chosen], "0%" ) )
+			VAR Parts = FILTER ( { ( 1, RisePart ), ( 2, FallPart ), ( 3, WeightPart ) }, [Value2] <> "" ) -- allowed: order of the words
+			VAR Listed = CONCATENATEX ( Parts, [Value2], " and ", [Value1] )
+			RETURN
+				SWITCH (
+					TRUE (),
+					ISBLANK ( [Booked Allowance] ), "No loans in this selection",
+					NOT Moved, "At today's outlook the allowance is " & Local.Millions ( [Booked Allowance] ) & ". Move a slider to test it",
+					"With " & Listed & ", the allowance goes from " & Local.Millions ( [Booked Allowance] ) & " to " & Local.Millions ( [Stressed Allowance] )
+				)
+		displayFolder: Headlines
+		lineageTag: 3c753e9a-e734-5906-8560-bfd033f8c084
+
+	/// Booked allowance as a share of loans.
+	measure 'Ref Booked' = Local.ShareText ( [Booked Allowance], [Loans], "0.00%", " of loans" )
+		displayFolder: Card notes
+		lineageTag: 2853a81f-12b9-5b2b-8b24-00fc2f208a38
+
+	/// Stressed allowance as a share of loans.
+	measure 'Ref Stressed' = Local.ShareText ( [Stressed Allowance], [Loans], "0.00%", " of loans" )
+		displayFolder: Card notes
+		lineageTag: c9a0f49f-458b-561b-89a5-ebcbe522618c
+
+	/// Extra allowance as a share.
+	measure 'Ref Extra' = FORMAT ( [Extra Allowance Share], "+0%;-0%;0%" ) & " on the booked allowance"
+		displayFolder: Card notes
+		lineageTag: cb8b605b-4e6c-518d-8101-9c6b83e07626
+
+	/// Balance of the loans that would move.
+	measure 'Ref Moving' = Local.Millions ( [Balance Moving To Stage 2] ) & " of loans"
+		displayFolder: Card notes
+		lineageTag: 04d1af9e-ab82-5c54-a44e-c059ed446991
+
+	/// Red when more allowance is needed.
+	measure 'Colour Extra' = IF ( [Extra Allowance] > 0, [Colour Bad], [Colour Quiet] )
+		displayFolder: Status
+		lineageTag: 81800889-cba3-56ca-8c7c-ea7ec1c644d3
+
+	/// Impairment charge to profit since the start of the year, in ringgit.
+	measure 'Charge This Year' = Local.Moved ( "Charge", [Year Start Index], [Latest Index] )
+		formatString: """+RM ""#,0;""-RM ""#,0;""RM 0"""
+		displayFolder: Movement
+		lineageTag: 4bcc03b4-c745-5ae2-a38d-504a2f70b681
+
+	/// Impairment charge to profit in the last month selected, in ringgit.
+	measure 'Charge In Month' = Local.Moved ( "Charge", [Latest Index] - 1, [Latest Index] )
+		formatString: """+RM ""#,0;""-RM ""#,0;""RM 0"""
+		displayFolder: Movement
+		lineageTag: d261542d-877a-54d9-b296-7e464118f84b
+
+	/// Loans written off against the allowance since the start of the year, in ringgit.
+	measure 'Written Off This Year' = - Local.Moved ( "Written off", [Year Start Index], [Latest Index] )
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: d1b8bdd3-f701-5f74-ae3a-ef70b172dd0b
+
+	/// Loans written off in the last month selected, in ringgit.
+	measure 'Written Off In Month' = - Local.Moved ( "Written off", [Latest Index] - 1, [Latest Index] )
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: 470242e7-910a-556e-8b22-491b97331fae
+
+	/// One step of the bridge from last December to the latest month end, in ringgit.
+	measure 'Movement Step' =
+			VAR StepKind = SELECTEDVALUE ( 'Cause'[Kind] )
+			RETURN
+				SWITCH ( StepKind, "Opening", [Allowance At Year Start], "Charge", [Charge This Year], "Written off", - [Written Off This Year] )
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: 72912afb-b3d1-5ba7-b130-be4e6c06f593
+
+	/// Top of the bridge chart axis: the highest possible step plus room for the labels, in ringgit.
+	measure 'Bridge Top' =
+			VAR Highest = CALCULATE ( SUMX ( VALUES ( 'Cause'[Cause] ), MAX ( [Charge This Year], 0 ) ), REMOVEFILTERS ( 'Cause' ) )
+			RETURN
+				( [Allowance At Year Start] + Highest ) * ( 1 + Local.Setting ( "Room above the bridge" ) )
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: 2ddb7fca-4f6e-5249-8c3c-0a4f813f2cd7
+
+	/// Opening plus charge less write-offs less closing. Must be zero.
+	measure 'Movement Check' = [Allowance At Year Start] + [Charge This Year] - [Written Off This Year] - [Allowance]
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: ca02b1d0-c523-52fd-bbbc-c9e287f4a5c2
+
+	/// Debit side of the month-end journal, in ringgit.
+	measure 'Journal Debit' =
+			VAR SideAmount =
+				SUMX (
+					'Journal Line',
+					VAR ChargeAmount = [Charge In Month]
+					RETURN
+						SWITCH ( 'Journal Line'[Role], "Charge", MAX ( ChargeAmount, 0 ), "Allowance raised", MAX ( - ChargeAmount, 0 ), "Allowance used", [Written Off In Month] )
+				)
+			RETURN
+				IF ( SideAmount <> 0, SideAmount )
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: 5ac12298-5135-57cd-bda5-82b652de5f80
+
+	/// Credit side of the month-end journal, in ringgit.
+	measure 'Journal Credit' =
+			VAR SideAmount =
+				SUMX (
+					'Journal Line',
+					VAR ChargeAmount = [Charge In Month]
+					RETURN
+						SWITCH ( 'Journal Line'[Role], "Charge", MAX ( - ChargeAmount, 0 ), "Allowance raised", MAX ( ChargeAmount, 0 ), "Loans", [Written Off In Month] )
+				)
+			RETURN
+				IF ( SideAmount <> 0, SideAmount )
+		formatString: """RM ""#,0"
+		displayFolder: Movement
+		lineageTag: 2d16de49-ec24-5236-83ed-82a6e4e6cf3d
+
+	/// The cause that added most to the allowance this year.
+	measure 'Top Cause' =
+			VAR Ranked = CALCULATETABLE ( TOPN ( 1, VALUES ( 'Cause'[Cause] ), [Charge This Year], DESC ), REMOVEFILTERS ( 'Cause' ) )
+			RETURN
+				MAXX ( Ranked, 'Cause'[Cause] )
+		displayFolder: Movement
+		lineageTag: c61bb222-5a23-5181-8233-dda5483ad284
+
+	/// Headline of the Movement page.
+	measure 'Headline Movement' =
+			VAR TopCause = [Top Cause]
+			VAR TopAmount = CALCULATE ( [Charge This Year], 'Cause'[Cause] = TopCause )
+			RETURN
+				IF ( ISBLANK ( [Allowance] ), "No loans in this selection", "This year's charge to profit is " & Local.Millions ( [Charge This Year] ) & ". Largest cause: " & LOWER ( LEFT ( TopCause, 1 ) ) & MID ( TopCause, 2, 99 ) & " (" & Local.Millions ( TopAmount ) & ")" ) -- allowed: positions in a text
+		displayFolder: Headlines
+		lineageTag: 05ab0e92-e700-5d88-8903-eba928c80ffc
+
+	/// Opening allowance as a share of loans.
+	measure 'Ref Opening' = Local.ShareText ( [Allowance At Year Start], [Loans At Year Start], "0.00%", " of loans" )
+		displayFolder: Card notes
+		lineageTag: 957ab5b0-eae5-5714-abb2-3b0e92fb14ff
+
+	/// Charge of the last month.
+	measure 'Ref Charge' = Local.Millions ( [Charge In Month] ) & " of it in " & [Text Month]
+		displayFolder: Card notes
+		lineageTag: 5a362cac-5b90-5c00-979e-cc8c1e84b37e
+
+	/// Impaired loans settled this year.
+	measure 'Settled This Year' =
+			VAR StartIndex = [Year Start Index]
+			VAR LastIndex = [Latest Index]
+			RETURN
+				CALCULATE ( COUNTROWS ( 'Settled Loan' ), REMOVEFILTERS ( 'Month' ), 'Month'[Month Index] > StartIndex, 'Month'[Month Index] <= LastIndex ) + 0
+		formatString: #,0
+		displayFolder: Movement
+		lineageTag: bfd0af6c-b02f-5982-bf76-fd4b2164d754
+
+	/// Number of loans written off this year.
+	measure 'Ref Written Off' = "On " & [Settled This Year] & " settled loans"
+		displayFolder: Card notes
+		lineageTag: aeeb5b71-666e-55ac-bbf0-a31b50b95f39
+
+	/// Title of the journal; names the month.
+	measure 'Title Journal' = "Journal for " & [Text Month]
+		displayFolder: Titles
+		lineageTag: 33d32235-9063-5dce-8424-047c9d371c4c
+
+	/// Period and unit of the bridge.
+	measure 'Sub Bridge' = [Text Year Start] & " to " & [Text Month] & ", RM thousand"
+		displayFolder: Titles
+		lineageTag: 94cc64b2-e9a2-535d-9ea4-8a6316adbc59
+
+	/// The Stage 2 share last December.
+	measure 'Stage 2 Share At Year Start' = Local.StageShare ( [Loans At Year Start], [Loans At Year Start], "Stage 2" )
+		formatString: 0.0%
+		displayFolder: Book
+		lineageTag: d2d650ce-fc36-5b8b-ad32-beae6636f88f
+
+	/// Allowance as a share of Stage 2 loans.
+	measure 'Allowance On Stage 2' = Local.StageShare ( [Allowance], [Stage 2 Loans], "Stage 2" )
+		formatString: 0.0%
+		displayFolder: Allowance
+		lineageTag: 0d62ed24-b51f-5b83-b15b-0e1e1ea200c7
+
+	/// Allowance as a share of impaired loans.
+	measure 'Allowance On Stage 3' = Local.StageShare ( [Allowance], [Impaired Loans], "Stage 3" )
+		formatString: 0.0%
+		displayFolder: Allowance
+		lineageTag: b00895fa-97cc-57cd-a095-22581b15c857
+
+	/// Loans in Stage 1 last December that are now in Stage 2 or 3. Latest month end only.
+	measure 'Loans Worse Since December' = CALCULATE ( [Loan Count], KEEPFILTERS ( 'Loan'[Stage Last December] = "Stage 1" ), KEEPFILTERS ( 'Stage'[Stage] <> "Stage 1" ) ) + 0
+		formatString: #,0
+		displayFolder: Book
+		lineageTag: 69934f23-b6a3-575e-b789-ce73736a5a1c
+
+	/// The reason that holds most Stage 2 loans.
+	measure 'Top Reason' =
+			VAR Ranked = CALCULATETABLE ( TOPN ( 1, VALUES ( Reason[Reason] ), [Stage 2 Loans], DESC ), REMOVEFILTERS ( Reason ) )
+			RETURN
+				MAXX ( Ranked, Reason[Reason] )
+		displayFolder: Book
+		lineageTag: 18bfe102-4bbc-5a30-a8e9-bc7c42b1dc65
+
+	/// Headline of the Stages page.
+	measure 'Headline Stages' =
+			VAR TopReason = [Top Reason]
+			VAR ReasonShare = DIVIDE ( CALCULATE ( [Stage 2 Loans], Reason[Reason] = TopReason ), [Stage 2 Loans] )
+			RETURN
+				IF (
+					ISBLANK ( [Stage 2 Loans] ),
+					"No loans in Stage 2 in this selection",
+					"Stage 2 holds " & FORMAT ( [Stage 2 Share], "0.0%" ) & " of loans, against " & FORMAT ( [Stage 2 Share At Year Start] + 0, "0.0%" ) & " in " & [Text Year Start] & ". Main reason: " & LOWER ( TopReason ) & " (" & FORMAT ( ReasonShare, "0%" ) & ")"
+				)
+		displayFolder: Headlines
+		lineageTag: 09c5715a-87a9-5736-85b1-549c90c728ff
+
+	/// Stage 2 share in December.
+	measure 'Ref Stage 2' = Local.PointsText ( [Stage 2 Share], [Stage 2 Share At Year Start] )
+		displayFolder: Card notes
+		lineageTag: caedb474-2b50-58f1-90e1-b154832b6e96
+
+	/// Loans in Stage 1 last December and still open.
+	measure 'Ref Worse Count' = "Of " & FORMAT ( CALCULATE ( [Loan Count], KEEPFILTERS ( 'Loan'[Stage Last December] = "Stage 1" ) ), "#,0" ) & " still open"
+		displayFolder: Card notes
+		lineageTag: a96273f2-7bae-551e-a868-4911799e26f8
+
+	/// Allowance on impaired loans.
+	measure 'Ref Cover' = "Stage 3: " & FORMAT ( [Allowance On Stage 3], "0.0%" )
+		displayFolder: Card notes
+		lineageTag: b00022de-f1c8-5030-957a-b25dfceea28b
+
+	/// Red when the Stage 2 share rose since December.
+	measure 'Colour Stage 2 Change' = IF ( [Stage 2 Share] > [Stage 2 Share At Year Start], [Colour Bad], [Colour Good] )
+		displayFolder: Status
+		lineageTag: feed2d98-fe56-5a9a-a532-00a36cc96c94
+
+	/// Month and unit.
+	measure 'Sub Month RM' = [Text Month] & ", RM thousand"
+		displayFolder: Titles
+		lineageTag: a98e2347-789a-5fc8-b7aa-4869e44aef1f
+
+	/// What the table counts.
+	measure 'Sub Matrix' = "Number of loans still open in " & [Text Month]
+		displayFolder: Titles
+		lineageTag: 723e242e-c060-51ea-9114-7ebab136cbb3
+
+	/// Loans with at least one warning sign, not impaired. Latest month end.
+	measure 'Watch Count' = COUNTROWS ( 'Watch Loan' ) + 0
+		formatString: #,0
+		displayFolder: Watch list
+		lineageTag: 6e5b12d2-b228-5917-a230-69a427e84b26
+
+	/// Loans with two or more warning signs.
+	measure 'Call First Count' = CALCULATE ( COUNTROWS ( 'Watch Loan' ), KEEPFILTERS ( 'Watch Loan'[Signs] >= Local.Setting ( "Call first from this many warning signs" ) ) ) + 0
+		formatString: #,0
+		displayFolder: Watch list
+		lineageTag: 41b2d920-4b5b-5eb8-99f8-0597d87210b6
+
+	/// Balance of the loans to call first, in ringgit.
+	measure 'Call First Balance' = CALCULATE ( SUM ( 'Watch Loan'[Balance] ), KEEPFILTERS ( 'Watch Loan'[Signs] >= Local.Setting ( "Call first from this many warning signs" ) ) )
+		formatString: """RM ""#,0"
+		displayFolder: Watch list
+		lineageTag: d4e9d351-ac1a-5019-beb7-f0cef1b96aea
+
+	/// Extra allowance if the loans to call first all become impaired, in ringgit.
+	measure 'Extra If Impaired' = CALCULATE ( SUM ( 'Watch Loan'[Extra If Impaired] ), KEEPFILTERS ( 'Watch Loan'[Signs] >= Local.Setting ( "Call first from this many warning signs" ) ) )
+		formatString: """RM ""#,0"
+		displayFolder: Watch list
+		lineageTag: eacce865-9df4-54ce-b3de-45cacc64e72d
+
+	/// Loans of the largest borrowers, in ringgit.
+	measure 'Top Five Loans' = SUMX ( TOPN ( Local.Setting ( "Largest borrowers shown" ), VALUES ( 'Loan'[Borrower] ), [Loans], DESC ), [Loans] )
+		formatString: """RM ""#,0"
+		displayFolder: Watch list
+		lineageTag: 9cb91e98-4220-5491-b3e4-cd4ad084d426
+
+	/// Share of all loans owed by the five largest borrowers.
+	measure 'Top Five Share' = DIVIDE ( [Top Five Loans], [Loans] )
+		formatString: 0.0%
+		displayFolder: Watch list
+		lineageTag: aeed8028-0540-5516-8782-0e2b7be2b97d
+
+	/// Loans of the largest borrower, in ringgit.
+	measure 'Largest Borrower' = MAXX ( VALUES ( 'Loan'[Borrower] ), [Loans] )
+		formatString: """RM ""#,0"
+		displayFolder: Watch list
+		lineageTag: 16f17921-3c65-5aaf-a5c3-277eaf25d04f
+
+	/// Headline of the Watch list page.
+	measure 'Headline Watch' = IF ( [Call First Count] = 0, "No loan needs a first call in this selection", "Call " & FORMAT ( [Call First Count], "#,0" ) & IF ( [Call First Count] = 1, " loan first: ", " loans first: " ) & Local.Millions ( [Call First Balance] ) & " with " & Local.Setting ( "Call first from this many warning signs" ) & " or more warning signs" )
+		displayFolder: Headlines
+		lineageTag: 84f51906-7097-527e-9b78-903bf87f54ca
+
+	/// Loans with any warning sign.
+	measure 'Ref Call First' = "Of " & FORMAT ( [Watch Count], "#,0" ) & " with a warning sign"
+		displayFolder: Card notes
+		lineageTag: a9ba43a0-7573-56aa-afbb-3df9214aac73
+
+	/// Balance to call first as a share of loans.
+	measure 'Ref Call Balance' = Local.ShareText ( [Call First Balance], [Loans], "0.0%", " of loans" )
+		displayFolder: Card notes
+		lineageTag: 6fce66a9-0a39-54fa-957e-8a441e3a3ee3
+
+	/// Extra allowance as a share of the booked one.
+	measure 'Ref Extra Impaired' = Local.ShareText ( [Extra If Impaired], [Allowance], "+0%;-0%;0%", " on the booked allowance" )
+		displayFolder: Card notes
+		lineageTag: fb440335-655f-5aad-809f-7e1e823d4209
+
+	/// Loans of the largest borrower.
+	measure 'Ref Top Five' = "Largest: " & Local.Millions ( [Largest Borrower] )
+		displayFolder: Card notes
+		lineageTag: 398fad64-26a0-5692-80b4-e4a8d058009a
+
+	/// Defaults the model expected among the loans of October 2025, over 12 months.
+	measure 'Defaults Expected' = SUM ( 'Model Test'[Default Chance] )
+		formatString: #,0.0
+		displayFolder: Model check
+		lineageTag: c61c9ec4-e0c4-55d2-9a00-a78132fe9a02
+
+	/// Loans of October 2025 that became impaired within 12 months.
+	measure 'Defaults Happened' = SUM ( 'Model Test'[Defaulted] )
+		formatString: #,0
+		displayFolder: Model check
+		lineageTag: 7a131d1f-57ac-5fc4-a76e-75e0cc91fb6f
+
+	/// Loans in the test.
+	measure 'Loans Tested' = COUNTROWS ( 'Model Test' )
+		formatString: #,0
+		displayFolder: Model check
+		lineageTag: 4930e2e2-35ef-5c33-a1c2-c89101a801d6
+
+	/// Expected default rate.
+	measure 'Rate Expected' = DIVIDE ( [Defaults Expected], [Loans Tested] )
+		formatString: 0.0%
+		displayFolder: Model check
+		lineageTag: 7015c2a1-cbf8-5231-bd96-082bb85920c5
+
+	/// Default rate that happened.
+	measure 'Rate Happened' = DIVIDE ( [Defaults Happened], [Loans Tested] )
+		formatString: 0.0%
+		displayFolder: Model check
+		lineageTag: b16fb015-d601-5ca5-a367-02e4ed1ef5a2
+
+	/// How well the model sorts later loans from risky to safe, all products together. 0.5 is guessing, 1 is perfect.
+	measure 'Ranking Score' = Local.Setting ( "Ranking score, later loans" )
+		formatString: 0.00
+		displayFolder: Model check
+		lineageTag: 5bbc80a3-6773-5016-89b2-9321b1493e4e
+
+	/// Loss expected on impaired loans when they became impaired, in ringgit. Settled loans only.
+	measure 'Settled Expected' = SUM ( 'Settled Loan'[Expected Loss] )
+		formatString: """RM ""#,0"
+		displayFolder: Model check
+		lineageTag: 4bfa092b-37fb-5f8c-a1b8-3273e63e3d99
+
+	/// Amount written off when those loans were settled, in ringgit.
+	measure 'Settled Written Off' = SUM ( 'Settled Loan'[Written Off] )
+		formatString: """RM ""#,0"
+		displayFolder: Model check
+		lineageTag: 39b021b6-186d-52f3-8c2b-8c34bd2c66e0
+
+	/// Impaired loans settled in the 36 months.
+	measure 'Settled Count' = COUNTROWS ( 'Settled Loan' )
+		formatString: #,0
+		displayFolder: Model check
+		lineageTag: 55ea77cd-20d2-5ffa-9a70-b59e0c2e628a
+
+	/// Written off less expected. A minus means the losses were smaller than expected.
+	measure 'Settled Gap' = [Settled Written Off] - [Settled Expected]
+		formatString: """+RM ""#,0;""-RM ""#,0;""RM 0"""
+		displayFolder: Model check
+		lineageTag: 452f94aa-ba3b-58b8-bfd8-8a0182990d3a
+
+	/// The product where defaults passed the forecast most.
+	measure 'Worst Product' =
+			VAR Ranked = CALCULATETABLE ( TOPN ( 1, VALUES ( 'Product'[Product] ), [Defaults Happened] - [Defaults Expected], DESC ), ALLSELECTED ( 'Product' ) )
+			RETURN
+				MAXX ( Ranked, 'Product'[Product] )
+		displayFolder: Model check
+		lineageTag: 0d635494-8075-5b01-87c1-75d49de66df9
+
+	/// Headline of the Model check page.
+	measure 'Headline Model' =
+			VAR WorstName = [Worst Product]
+			VAR WorstExpected = CALCULATE ( [Defaults Expected], 'Product'[Product] = WorstName )
+			VAR WorstHappened = CALCULATE ( [Defaults Happened], 'Product'[Product] = WorstName )
+			RETURN
+				IF ( ISBLANK ( [Loans Tested] ), "No loans in this selection", "The model expected " & FORMAT ( WorstExpected, "0" ) & IF ( ROUND ( WorstExpected, 0 ) = 1, " default in ", " defaults in " ) & WorstName & "; " & WorstHappened & IF ( WorstHappened = 1, " loan", " loans" ) & " defaulted" )
+		displayFolder: Headlines
+		lineageTag: 6ab5f58e-47ca-5ee0-bc01-f234450826b2
+
+	/// Loans in the test.
+	measure 'Ref Tested' = "Of " & FORMAT ( [Loans Tested], "#,0" ) & " loans, October 2025"
+		displayFolder: Card notes
+		lineageTag: 47a04efc-1114-5a06-8441-b36ce38770ae
+
+	/// Defaults against the forecast.
+	measure 'Ref Happened' = FORMAT ( DIVIDE ( [Defaults Happened] - [Defaults Expected], [Defaults Expected] ), "+0%;-0%;0%" ) & " on the forecast"
+		displayFolder: Card notes
+		lineageTag: cf1d9b9c-2134-59d9-b352-1375ddccb362
+
+	/// The score on the training loans.
+	measure 'Ref Score' = FORMAT ( Local.Setting ( "Ranking score, training loans" ), "0.00" ) & " in training; 0.50 is guessing"
+		displayFolder: Card notes
+		lineageTag: 7690cf57-1dc1-5be3-93e9-2b1096b9d4a5
+
+	/// Loss expected on settled loans.
+	measure 'Ref Settled' = Local.Millions ( [Settled Expected] ) & " expected"
+		displayFolder: Card notes
+		lineageTag: ec4d1fbf-046f-5d6b-a7af-67b5398a5307
+
+	/// Red when more loans defaulted than expected.
+	measure 'Colour Happened' = IF ( [Defaults Happened] > [Defaults Expected], [Colour Bad], [Colour Good] )
+		displayFolder: Status
+		lineageTag: 0a4b5608-48b0-5453-93ac-c6b7b27b0bb4
+
+	/// From the design system: good.
+	measure 'Colour Good' = "#2E7547" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: 60cfe3e2-467a-5914-8485-0dd6346e53dc
+
+	/// From the design system: watch.
+	measure 'Colour Watch' = "#8F5B00" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: 445e38fd-625a-5d43-8c86-e82d2e30573e
+
+	/// From the design system: bad.
+	measure 'Colour Bad' = "#B23A34" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: de72738f-61da-523a-a8a6-fc3cc0036b2c
+
+	/// From the design system: ink.
+	measure 'Colour Quiet' = "#1E1F22" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: 5dab1b73-aabc-5d7b-b6d9-8bce930860e3
+
+	/// From the design system: anchor.
+	measure 'Colour Bar' = "#2F6DA8" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: 509a3afd-367c-5e6a-a96f-0c5b33906826
+
+	/// From the design system: ink_3.
+	measure 'Colour Muted' = "#747982" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: e2d0d830-edcb-5e4c-ac37-137e5b9dfe58
+
+	/// From the design system: accent.
+	measure 'Colour Accent' = "#A8480B" // dax-ok: STATIC_TEXT a palette colour
+		isHidden
+		displayFolder: Colours
+		lineageTag: 8e3580ba-93c6-527a-ac88-94a308009186
+
+	column Blank
+		dataType: string
+		isHidden
+		lineageTag: c5a0918d-c104-592b-8d86-3441f3bb12d2
+		summarizeBy: none
+		sourceColumn: Blank
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Result = #table(type table [Blank = text], {})
+				in
+				    Result
+
+	annotation PBI_ResultType = Table
+

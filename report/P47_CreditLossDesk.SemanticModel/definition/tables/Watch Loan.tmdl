@@ -1,0 +1,83 @@
+/// Loans of the latest month end that are not impaired and show at least one warning sign.
+table 'Watch Loan'
+	lineageTag: 5516263f-86e8-5d8d-a048-e774ff2991b6
+
+	column Loan
+		dataType: string
+		isHidden
+		lineageTag: 3a9902c5-8d60-58de-9c9c-344a0ebd9eb4
+		summarizeBy: none
+		sourceColumn: Loan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		isHidden
+		lineageTag: c79cc836-be01-538e-a699-dafdd55a25f9
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Signs
+		dataType: int64
+		formatString: 0
+		lineageTag: 0620790c-f7aa-594e-b467-f125f870aca0
+		summarizeBy: none
+		sourceColumn: Signs
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sign Text'
+		dataType: string
+		lineageTag: b5ac5138-8ab7-561f-bb94-28fd7cb0f709
+		summarizeBy: none
+		sourceColumn: Sign Text
+
+		annotation SummarizationSetBy = Automatic
+
+	column Balance
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: e9b31dad-9518-5b5b-a14e-a482c0aa9f1c
+		summarizeBy: none
+		sourceColumn: Balance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loss If Impaired'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: ff9dcfcb-e11b-5ee6-b536-e1f695cbf6a5
+		summarizeBy: none
+		sourceColumn: Loss If Impaired
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Extra If Impaired'
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: f61aa6dc-d194-537c-b1e8-35a94b7372f2
+		summarizeBy: none
+		sourceColumn: Extra If Impaired
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Watch Loan' = m
+		mode: import
+		source =
+				let
+				    Packed = Text.Combine({
+				        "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"}),
+				    Source = Csv.Document(Binary.Decompress(Binary.FromText(Packed, BinaryEncoding.Base64), Compression.GZip), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Loan", type text}, {"Product", type text}, {"Signs", Int64.Type}, {"Sign Text", type text}, {"Balance", type number}, {"Loss If Impaired", type number}, {"Extra If Impaired", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
